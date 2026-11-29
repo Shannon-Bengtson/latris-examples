@@ -5,8 +5,9 @@ Notes for AI coding agents working in this repository. Start at
 
 ## How this repo connects to the others
 
-- **latris** (public library): `requirements.txt` pins its version. Bump it
-  after a latris release.
+- **latris** (public library): `requirements.txt` pins its version. After a
+  latris release, `latris-release.yml` opens the pull request that bumps it
+  (started by latris's Publish workflow, or by hand with the version).
 - **latris-app** (private): `latris-app-ref.txt` pins the app commit whose
   `latris_present` renders the report, explorer and story pages. CI installs
   it with the `GALLERY_PAT` secret; bump the ref when those pages change.
@@ -24,7 +25,7 @@ A push or merge to `main` runs `build-gallery.yml`, which rebuilds every model
 and pushes the result to latris-site, which publishes it to latris.app. Work on
 a branch and open a pull request; don't push or merge to `main` until the
 founder says to. After a latris release, bumping `requirements.txt` is a pull
-request too.
+request too; `latris-release.yml` opens it, and never merges it.
 
 ## This repo is public
 

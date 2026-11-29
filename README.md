@@ -40,14 +40,19 @@ Models marked `status: draft` in their manifest are skipped unless `--include-dr
 ## CI (auto-publish)
 
 `.github/workflows/build-gallery.yml` rebuilds the gallery on every push to `main`
-(and on a `repository_dispatch: latris-release` ping), then commits the artifacts
+(or by hand), then commits the artifacts
 to `latris-site` under `examples/gallery/`, which GitHub Pages deploys. Secrets:
 
 - `GEMINI_API_KEY` — story generation
 - `GALLERY_PAT` — a fine-grained token with read on `latris-app` (to install
   `latris_present`) and read/write on `latris-site` (to publish)
 
-After a latris release: bump `requirements.txt` in a pull request; merging it rebuilds the gallery.
+After a latris release, `.github/workflows/latris-release.yml` opens a pull request
+that bumps `requirements.txt` (branch `latris-<version>`); merging it rebuilds the
+gallery. latris's Publish workflow starts it with a `latris-released`
+`repository_dispatch` once PyPI serves the version; to run it by hand:
+`gh workflow run latris-release.yml -f version=0.21.0`. It needs Settings → Actions →
+General → "Allow GitHub Actions to create and approve pull requests".
 
 ## The models
 
