@@ -12,7 +12,9 @@ Notes for AI coding agents working in this repository. Start at
   `latris_present` renders the report, explorer and story pages. CI installs
   it with the `GALLERY_PAT` secret; bump the ref when those pages change.
 - **latris-site** (public): CI commits the built gallery into its
-  `examples/gallery/`, and GitHub Pages serves it at latris.app.
+  `examples/gallery/`, and the library (`tools/build_library.py`, the textbook
+  models latris ships) into its `library/models/`; GitHub Pages serves both at
+  latris.app.
 
 ## Every pull request updates the docs
 

@@ -20,6 +20,19 @@ scrollytelling story. It writes them to `dist/<slug>/` plus a `dist/gallery.json
 index that latris.app/examples/ renders, and copies `site/index.html` (a redirect
 to that page, for old gallery links) to `dist/index.html`.
 
+## The library
+
+`tools/build_library.py` builds latris.app/library/: every textbook model the
+pinned latris ships (its replications, `latris.operations.library`), each
+started as a project the way `latris init --from` starts one. For each it
+renders the report and the explorer (no story) into `dist-library/<id>/`, and
+writes `dist-library/library.json`: each model's source, its checks (the
+original's value, what Latris computed, where in the source, and who has
+compared it with the source) and its pages. The models themselves live in
+latris, not here: a new replication there is in the library at the next
+rebuild. A latris from before the library has none, and the script writes
+nothing.
+
 ## Running locally
 
 ```bash
@@ -27,6 +40,8 @@ pip install -r requirements.txt
 pip install -e ../latris-app          # for the rendered artifacts (private repo)
 python tools/build_all.py             # every live model
 python tools/build_all.py --models sepsis-bn --keep-work
+python tools/build_library.py              # the library, into dist-library/
+python tools/build_library.py --models asia sir-epidemic
 ```
 
 Stories are AI-written (plan → approve → write, with grounding checks). Without a
@@ -40,9 +55,10 @@ Models marked `status: draft` in their manifest are skipped unless `--include-dr
 
 ## CI (auto-publish)
 
-`.github/workflows/build-gallery.yml` rebuilds the gallery on every push to `main`
+`.github/workflows/build-gallery.yml` rebuilds the gallery and the library on every push to `main`
 (or by hand), then commits the artifacts
-to `latris-site` under `examples/gallery/`, which GitHub Pages deploys. Secrets:
+to `latris-site` under `examples/gallery/`, and the library's under `library/models/`,
+which GitHub Pages deploys. Secrets:
 
 - `GEMINI_API_KEY` — story generation
 - `GALLERY_PAT` — a fine-grained token with read on `latris-app` (to install
