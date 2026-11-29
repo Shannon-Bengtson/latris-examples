@@ -1,4 +1,4 @@
-name: Build and publish gallery
+name: Build and publish gallery and library
 
 on:
   push:
@@ -34,6 +34,15 @@ jobs:
           GIT_COMMITTER_EMAIL: examples@latris.app
         run: python tools/build_all.py --out dist
 
+      - name: Build the library
+        env:
+          GIT_AUTHOR_NAME: latris-examples
+          GIT_AUTHOR_EMAIL: examples@latris.app
+          GIT_COMMITTER_NAME: latris-examples
+          GIT_COMMITTER_EMAIL: examples@latris.app
+        # Writes nothing with a latris from before the library; the publish step then leaves library/ alone.
+        run: python tools/build_library.py --out dist-library
+
       - name: Publish to latris-site
         env:
           GALLERY_PAT: ${{ secrets.GALLERY_PAT }}
@@ -43,13 +52,18 @@ jobs:
           git clone --depth 1 "https://x-access-token:${GALLERY_PAT}@github.com/Shannon-Bengtson/latris-site.git" "$SITE"
           mkdir -p "$SITE/examples/gallery"
           rsync -a --delete dist/ "$SITE/examples/gallery/"
+          if [ -f dist-library/library.json ]; then
+            mkdir -p "$SITE/library/models"
+            rsync -a --delete dist-library/ "$SITE/library/models/"
+          fi
           cd "$SITE"
           git config user.name "latris-examples bot"
           git config user.email "examples@latris.app"
           git add examples/gallery
+          [ -d library/models ] && git add library/models
           if git diff --cached --quiet; then
             echo "No changes to publish."
           else
-            git commit -m "Rebuild examples gallery ($(date -u +%Y-%m-%d))"
+            git commit -m "Rebuild examples gallery and library ($(date -u +%Y-%m-%d))"
             git push
           fi
