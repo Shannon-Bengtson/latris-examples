@@ -14,6 +14,13 @@ Notes for AI coding agents working in this repository. Start at
 - **latris-site** (public): CI commits the built gallery into its
   `examples/gallery/`, and GitHub Pages serves it at latris.app.
 
+## Every pull request updates the docs
+
+Claude, Kimi or any other agent: before you open a pull request, or push more
+to one, update every doc your change makes wrong, in the same pull request:
+README.md (the model table, the build and the pins) and this file. A pull
+request that changes behaviour without its docs isn't ready.
+
 ## Open work lives in GitHub issues
 
 To-dos and bugs for this repo are its GitHub issues (public: engineering and

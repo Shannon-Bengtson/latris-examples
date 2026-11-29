@@ -17,7 +17,8 @@ models/<slug>/
 then renders three self-contained artifacts per model with the app's
 `latris_present`: the hosted report page, the interactive explorer, and the
 scrollytelling story. It writes them to `dist/<slug>/` plus a `dist/gallery.json`
-index that the website consumes.
+index that latris.app/examples/ renders, and copies `site/index.html` (a redirect
+to that page, for old gallery links) to `dist/index.html`.
 
 ## Running locally
 
@@ -45,7 +46,8 @@ to `latris-site` under `examples/gallery/`, which GitHub Pages deploys. Secrets:
 
 - `GEMINI_API_KEY` — story generation
 - `GALLERY_PAT` — a fine-grained token with read on `latris-app` (to install
-  `latris_present`) and read/write on `latris-site` (to publish)
+  `latris_present` at the commit pinned in `latris-app-ref.txt`; bump that when the
+  report, explorer or story pages change) and read/write on `latris-site` (to publish)
 
 After a latris release, `.github/workflows/latris-release.yml` opens a pull request
 that bumps `requirements.txt` (branch `latris-<version>`); merging it rebuilds the
