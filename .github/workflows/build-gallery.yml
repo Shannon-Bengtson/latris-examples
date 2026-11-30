@@ -25,6 +25,15 @@ jobs:
         run: |
           pip install "git+https://x-access-token:${{ secrets.GALLERY_PAT }}@github.com/Shannon-Bengtson/latris-app.git@$(cat latris-app-ref.txt)"
 
+      # The app pins its own latris version, so installing it can replace the one
+      # requirements.txt asks for. Put that one back and check it.
+      - name: Keep the latris version from requirements.txt
+        run: |
+          pip install -r requirements.txt
+          want=$(sed -n -E 's/^latris\[quant\]==(.*)$/\1/p' requirements.txt)
+          have=$(python -c "import latris; print(latris.__version__)")
+          [ "$want" = "$have" ] || { echo "::error::latris ${have} is installed, requirements.txt pins ${want}."; exit 1; }
+
       - name: Build the gallery
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

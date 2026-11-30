@@ -63,7 +63,8 @@ which GitHub Pages deploys. Secrets:
 - `GEMINI_API_KEY` — story generation
 - `GALLERY_PAT` — a fine-grained token with read on `latris-app` (to install
   `latris_present` at the commit pinned in `latris-app-ref.txt`; bump that when the
-  report, explorer or story pages change) and read/write on `latris-site` (to publish)
+  report, explorer or story pages change; the build keeps the latris version from
+  `requirements.txt` whichever version that app commit pins) and read/write on `latris-site` (to publish)
 
 After a latris release, `.github/workflows/latris-release.yml` opens a pull request
 that bumps `requirements.txt` (branch `latris-<version>`); merging it rebuilds the
