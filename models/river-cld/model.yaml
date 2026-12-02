@@ -1,0 +1,23 @@
+slug: river-cld
+status: live
+title: River health and where to spend on restoration
+domain: Environment
+formalisms: [cld]
+question: >-
+  What's driving this river's poor condition, and where would restoration money do the most good?
+summary: >-
+  A causal loop diagram of a stressed river: one reinforcing loop, one openly challenged link, and every cited link checked against a quoted passage of its source.
+report:
+  pack: publication
+  title: "River health and where to spend on restoration"
+explorer:
+  model_type: cld
+  title: "River health and where to spend on restoration"
+  intro: ""
+story:
+  name: "For the catchment board"
+  audience: "A catchment management board deciding where restoration money goes first."
+  purpose: "Show which pressure to act on first, and why planting the banks should start as a monitored pilot."
+  voice: conversational
+  depth: standard
+  steer: "Start from the board's expectation, then the bloom-turbidity loop, then the challenged riparian link."

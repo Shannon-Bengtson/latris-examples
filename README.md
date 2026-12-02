@@ -1,6 +1,6 @@
 # latris-examples
 
-The example models behind the [latris.app](https://latris.app) gallery: ten small
+The example models behind the [latris.app](https://latris.app) gallery: eleven small
 but carefully built models across health, environment, policy, security, business,
 engineering and development — one per strength of [latris](https://github.com/Shannon-Bengtson/latris).
 
@@ -78,6 +78,7 @@ General → "Allow GitHub Actions to create and approve pull requests".
 | Slug | Domain | Formalism | Question |
 |---|---|---|---|
 | `sepsis-bn` | Health | Bayesian network | How likely is a deteriorating ward patient to develop sepsis? |
+| `river-cld` | Environment | Causal loop diagram | What's driving this river's poor condition, and where would restoration money do the most good? |
 | `fisheries-sd` | Environment | System dynamics | Can the fishery stay sustainable under current quotas? |
 | `air-quality-dag` | Environment / health | DAG + effect estimation | How much do traffic restrictions improve respiratory health? |
 | `policy-fcm` | Policy | Fuzzy cognitive map | What does an EV subsidy do to the regional transport system? |
@@ -90,3 +91,11 @@ General → "Allow GitHub Actions to create and approve pull requests".
 
 Numbers in these models are illustrative; the sources are real and cited so the
 evidence machinery (attachments, checks, contested links) shows in the reports.
+
+`river-cld` is also the worked example latris.app's own pages point to (the
+home page's hero figure, the Examples page and For reviewers), so those pages
+follow this model. Every link that needs a source has one checked against it:
+the checks are recorded as made by an AI, each with a quote from the extract
+kept in `spec.yaml` (the passages read on each page). Keep it that way: a new
+link needs a source whose text you have read, an extract and a check. Its
+findings are left as drafts, because approving a finding is for a person.
