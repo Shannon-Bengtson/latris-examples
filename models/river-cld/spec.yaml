@@ -1,9 +1,7 @@
 # River health — a causal loop diagram of a stressed regional river.
 # The river and the catchment board are invented; the sources are real.
-# Two sources (qld2023, hu2023) carry the passages that were read, and the
-# links they are cited on are checked against those passages in build.py.
-# The other two (soe2021, dpi2011) are cited but not yet checked: the report
-# says so on each citation.
+# Every source carries the passages that were read, and each link's citation
+# is checked against a quote from them in build.py.
 model_type: cld
 context:
   background: >-
@@ -29,7 +27,6 @@ outcome: River health
 factors:
   - label: Nutrient loads
     description: Nitrogen and phosphorus reaching the river from fertilised land, stock, and the town.
-    sources: [soe2021]
   - label: Riparian vegetation cover
     description: Native and improved vegetation along the riverbanks and floodplain fringe.
   - label: Blue-green algal blooms
@@ -58,27 +55,27 @@ links:
   - from: Nutrient loads
     to: Blue-green algal blooms
     polarity: "+"
-    reason: Excess nutrients are the fuel for eutrophication; blooms are its signature.
+    reason: Blue-green algae multiply fastest in warm, still, sunny water with high levels of nitrogen and phosphorus.
     confidence: high
-    sources: [soe2021]
+    sources: [mdba2025algae]
   - from: Blue-green algal blooms
     to: Dissolved oxygen
     polarity: "-"
-    reason: When blooms die and decompose, bacteria consume the water's oxygen.
+    reason: Blooms use up the oxygen in the water, most of all at night.
     confidence: high
-    sources: [soe2021, dpi2011]
+    sources: [mdba2025algae]
   - from: Turbidity
     to: Native fish populations
     polarity: "-"
-    reason: Suspended solids blanket fish gills and block the light aquatic plants need.
-    confidence: high
-    sources: [dpi2011]
+    reason: Suspended particles cut the light in the water and, as they settle, silt up the habitat fish depend on.
+    confidence: medium
+    sources: [usgs2018]
   - from: Dissolved oxygen
     to: Native fish populations
     polarity: "+"
-    reason: Fish draw their oxygen from the water through their gills; very low dissolved oxygen suffocates them.
+    reason: Fish draw their oxygen from the water through their gills; when dissolved oxygen is low they are stressed and may suffocate.
     confidence: high
-    sources: [dpi2011]
+    sources: [mdba2025fish]
   - from: Blue-green algal blooms
     to: Turbidity
     polarity: "+"
@@ -97,16 +94,27 @@ links:
     reason: Native fish are one of the standard indicators the condition of a river is read through.
     confidence: by-definition
 sources:
-  - key: soe2021
-    title: "Water quality (Inland water chapter), Australia state of the environment 2021"
-    authors: ["Department of Climate Change, Energy, the Environment and Water (Australian Government)"]
-    year: 2021
-    url: https://soe.dcceew.gov.au/inland-water/environment/water-quality
-  - key: dpi2011
-    title: "Fish Kills in NSW: Frequently Asked Questions"
-    authors: ["NSW Department of Primary Industries (Fisheries)"]
-    year: 2011
-    url: https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0007/634570/Fish-Kills-FAQ-August-2011.pdf
+  - key: mdba2025algae
+    title: "Blue-green algae"
+    authors: ["Murray–Darling Basin Authority (Australian Government)"]
+    year: 2025
+    url: https://www.mdba.gov.au/water-management/managing-water-quality/water-quality-threats/blue-green-algae
+    extract_kind: full_text_excerpt
+    extract: "With the right conditions, blue-green algae can reproduce very quickly, particularly so when it’s warm, still and sunny and with high levels of nutrients like nitrogen and phosphorus in the water. ... Under certain conditions, blue-green algae multiply quickly, creating an ‘algal bloom’ that can decrease water quality. ... can contribute to fish deaths in certain circumstances, as algal blooms use oxygen in water particularly in the night."
+  - key: mdba2025fish
+    title: "Fish deaths"
+    authors: ["Murray–Darling Basin Authority (Australian Government)"]
+    year: 2025
+    url: https://www.mdba.gov.au/water-management/managing-water-quality/water-quality-threats/fish-deaths
+    extract_kind: full_text_excerpt
+    extract: "Most aquatic animals, including fish, get the oxygen they need from water through their gills. ... When the levels of dissolved oxygen are low, aquatic animals can suffer from stress and may suffocate as they can't easily escape a dangerous environment."
+  - key: usgs2018
+    title: "Turbidity and Water"
+    authors: ["Water Science School, U.S. Geological Survey"]
+    year: 2018
+    url: https://www.usgs.gov/water-science-school/science/turbidity-and-water
+    extract_kind: full_text_excerpt
+    extract: "Materials that cause water to be turbid include clay, silt, very tiny inorganic and organic matter, algae, dissolved colored organic compounds, and plankton and other microscopic organisms. ... High concentrations of particulate matter affect light penetration, ecological productivity, recreational values, and habitat quality, and cause lakes to fill in faster. In streams, increased sedimentation and siltation can occur, which can result in harm to habitat areas for fish and other aquatic life."
   - key: qld2023
     title: "Clarity and colour (WetlandInfo)"
     authors: ["Department of the Environment, Tourism, Science and Innovation (Queensland Government)"]
@@ -133,7 +141,7 @@ questions:
   - What would a planted reach deliver, and by when?
 decisions:
   - statement: Flow regime, water temperature, and groundwater are excluded as factors.
-    rationale: None of the four sources in this set documents their effect sizes directly; they are named in the boundary as context instead.
+    rationale: None of the sources in this set documents their effect sizes directly; they are named in the boundary as context instead.
   - statement: Native fish populations are the outcome indicator.
     rationale: Fish deaths are the most documented harm pathway in the source set, and fish are a standard read-out of river condition.
     target: Native fish populations
@@ -166,12 +174,12 @@ findings:
       account of the shift to a turbid state.
     targets: ["Blue-green algal blooms -> Turbidity", "Turbidity -> Blue-green algal blooms"]
   - statement: >-
-      The oxygen path is the one that kills fish: blooms decompose, dissolved
-      oxygen falls, and fish suffocate.
+      The oxygen path is the one that kills fish: blooms use up the oxygen in
+      the water, and fish in low-oxygen water are stressed and may suffocate.
     category: inference
     detail: >-
-      Cited to the State of the Environment report and the NSW DPI fact sheet;
-      neither citation has been checked against the source's text yet.
+      Both links are checked against the Murray-Darling Basin Authority's pages
+      on blue-green algae and on fish deaths.
     targets: ["Blue-green algal blooms -> Dissolved oxygen", "Dissolved oxygen -> Native fish populations"]
   - statement: >-
       Riparian revegetation is the only lever that acts on both pressure paths

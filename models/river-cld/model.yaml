@@ -6,7 +6,7 @@ formalisms: [cld]
 question: >-
   What's driving this river's poor condition, and where would restoration money do the most good?
 summary: >-
-  A causal loop diagram of a stressed river: one reinforcing loop, one openly challenged link, and source checks that show which citations were read and which were not.
+  A causal loop diagram of a stressed river: one reinforcing loop, one openly challenged link, and every cited link checked against a quoted passage of its source.
 report:
   pack: publication
   title: "River health and where to spend on restoration"

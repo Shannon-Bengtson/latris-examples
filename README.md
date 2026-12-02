@@ -94,7 +94,8 @@ evidence machinery (attachments, checks, contested links) shows in the reports.
 
 `river-cld` is also the worked example latris.app's own pages point to (the
 home page's hero figure, the Examples page and For reviewers), so those pages
-follow this model. Its source checks are recorded as made by an AI, each with a
-quote from the extract kept in `spec.yaml`; two of its four sources have no
-extract, so their citations show as not yet checked. Its findings are left as
-drafts, because approving a finding is for a person.
+follow this model. Every link that needs a source has one checked against it:
+the checks are recorded as made by an AI, each with a quote from the extract
+kept in `spec.yaml` (the passages read on each page). Keep it that way: a new
+link needs a source whose text you have read, an extract and a check. Its
+findings are left as drafts, because approving a finding is for a person.

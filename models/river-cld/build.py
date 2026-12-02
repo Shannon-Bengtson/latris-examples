@@ -4,11 +4,10 @@ Applies spec.yaml (context, factors, signed links, sources, assumptions,
 decisions, the open challenge and the findings), lists the feedback loops,
 then records the source checks and writes the interpretation.
 
-The source checks are recorded as made by an AI, each with a quote that
-Latris looks up in the extract kept in spec.yaml. Two sources have an
-extract (the passages that were read); the other two are cited without one,
-so their citations stay "not yet checked" in the report. Findings are left
-as drafts: approving one is for a person.
+Every link that needs a source has one checked against it. The checks are
+recorded as made by an AI, each with a quote that Latris looks up in the
+extract kept in spec.yaml (the passages that were read on each page).
+Findings are left as drafts: approving one is for a person.
 
 Usage: python build.py <project-root>
 """
@@ -57,6 +56,19 @@ check("Riparian vegetation cover -> Nutrient loads", "hu2023",
       "significantly reduce pollutants more than bare soil, especially in reducing TSS and TN pollutants",
       "Vegetated buffer strips cut total nitrogen in runoff compared with bare soil, in an indoor experiment.")
 
+check("Nutrient loads -> Blue-green algal blooms", "mdba2025algae",
+      "with high levels of nutrients like nitrogen and phosphorus in the water",
+      "Blue-green algae reproduce very quickly when nitrogen and phosphorus levels are high.")
+check("Blue-green algal blooms -> Dissolved oxygen", "mdba2025algae",
+      "algal blooms use oxygen in water particularly in the night",
+      "Blooms use up oxygen in the water, which can contribute to fish deaths.")
+check("Dissolved oxygen -> Native fish populations", "mdba2025fish",
+      "When the levels of dissolved oxygen are low, aquatic animals can suffer from stress and may suffocate",
+      "Fish get their oxygen from the water; when dissolved oxygen is low they may suffocate.")
+check("Turbidity -> Native fish populations", "usgs2018",
+      "which can result in harm to habitat areas for fish and other aquatic life",
+      "The particles that make water turbid cut light and, in streams, silt up habitat for fish.")
+
 # ── Interpretation (written by AI, against the claims as they now stand) ──
 latris("interpret", "initialise")
 latris("interpret", "refresh-claims")
@@ -68,8 +80,7 @@ def prose(section: str, text: str) -> None:
 
 prose("answer_to_question", """
     The model points at nutrient loads as the pressure to act on first. They drive the algal
-    blooms, the blooms cut dissolved oxygen when they decompose, and low oxygen is what kills
-    fish. The catch is the loop: blooms cloud the water, and turbid, nutrient-rich water favours
+    blooms, the blooms use up the oxygen in the water, and low oxygen is what kills fish. The catch is the loop: blooms cloud the water, and turbid, nutrient-rich water favours
     more blooms, so the river can hold itself in a poor state. Riparian vegetation is the one
     lever that acts on both paths at once, with fewer nutrients and less sediment. The caveat
     sits on that lever: the supporting study found that buffers work in an indoor experiment,
@@ -102,13 +113,13 @@ prose("sensitivity", """
     path carries the model's open challenge, so conclusions that rest on it are less certain
     than the rest.""")
 prose("confidence_assessment", """
-    The two links of the bloom-turbidity loop and the two riparian links have each been checked
-    against a quoted passage of their source, by an AI. The links from nutrients to blooms, from
-    blooms to dissolved oxygen, and from oxygen and turbidity to fish are cited to the State of
-    the Environment report and a NSW DPI fact sheet, and those citations have not yet been
-    checked against the sources' text. One link is challenged: the catchment-scale effect of
-    riparian planting on nutrient loads. No finding has been approved by a person. The model
-    claims directions only; the size of every effect is unknown.""")
+    Every link that needs a source has a citation checked against a quoted passage of that
+    source, by an AI; the report shows each quote. The checks say that a source states the link,
+    not how strong the link is. The link from turbidity to fish rests on a general account of
+    sediment harming fish habitat, so it is rated medium, as are the two links of the
+    bloom-turbidity loop. One link is challenged: the catchment-scale effect of riparian
+    planting on nutrient loads. No finding has been approved by a person. The model claims
+    directions only; the size of every effect is unknown.""")
 prose("open_questions", """
     Where does restoration money do the most good: riparian planting, nutrient management, or
     both? Is the riparian evidence strong enough to act on at catchment scale, given the open
@@ -122,11 +133,11 @@ prose("assumptions_limitations", """
 prose("evidence_gaps", """
     Flow regime, water temperature and groundwater sit outside the model because no source in
     the set documents their effect sizes. Nothing yet says how far dissolved oxygen falls per
-    unit of bloom, or what a planted buffer removes under this catchment's conditions. Five
-    citations on links, and one on a factor, are still to be checked against their sources.""")
+    unit of bloom, or what a planted buffer removes under this catchment's conditions. The
+    riparian evidence is an indoor experiment, not a field trial on a river like this one.""")
 prose("evidence_coverage", """
-    Eight of the nine links cite at least one of four public sources: the national State of the
-    Environment report, a NSW DPI fact sheet, the Queensland Government's WetlandInfo, and a
-    peer-reviewed study of riparian buffer strips. The ninth, native fish as the indicator of
-    river health, is true by definition and needs no source. Four links have a citation checked
-    against a quoted passage; the report marks the rest as not yet checked.""")
+    Eight of the nine links cite one of five public sources: two pages of the Murray-Darling
+    Basin Authority, the Queensland Government's WetlandInfo, the US Geological Survey's Water
+    Science School, and a peer-reviewed study of riparian buffer strips. Each of those eight
+    citations has been checked against a quoted passage of its source. The ninth link, native
+    fish as the indicator of river health, is true by definition and needs no source.""")
