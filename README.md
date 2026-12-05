@@ -73,6 +73,13 @@ gallery. latris's Publish workflow starts it with a `latris-released`
 `gh workflow run latris-release.yml -f version=0.21.0`. It needs Settings → Actions →
 General → "Allow GitHub Actions to create and approve pull requests".
 
+## Public content check
+
+`tools/check_public_content.py` scans a change for terms on a private list (server addresses,
+names, figures) that a public repository must not carry; `.github/workflows/public-content.yml`
+runs it on every pull request with the list from the `PUBLIC_CONTENT_DENYLIST` secret. Without
+the list it passes and says so. See CLAUDE.md, "This repo is public".
+
 ## The models
 
 | Slug | Domain | Formalism | Question |
