@@ -26,7 +26,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "bn")
-latris("project", "choose", "bn", "--why",
+latris("project", "choose", "bn", "--rationale",
        "The committee's questions are probabilistic: how likely is sepsis given what we observe?")
 
 # ── State spaces ─────────────────────────────────────────────────────
@@ -87,9 +87,9 @@ latris("bn", "explain", "--evidence", "Sepsis=yes")
 latris("bn", "sensitivity", "Sepsis", "--state", "yes", "--top", "8")
 # How sure is the key posterior when the tables are estimates?
 latris("bn", "set-uncertainty", "Sepsis", "--n", "40",
-       "--reason", "Progression rates elicited from the literature, not local data")
+       "--rationale", "Progression rates elicited from the literature, not local data")
 latris("bn", "set-uncertainty", "Rising SOFA score", "--n", "100",
-       "--reason", "Sensitivity/specificity from the Sepsis-3 derivation cohort")
+       "--rationale", "Sensitivity/specificity from the Sepsis-3 derivation cohort")
 latris("bn", "monte-carlo", "Sepsis", "--state", "yes",
        "--evidence", "Rising SOFA score=yes", "--runs", "500")
 

@@ -28,7 +28,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "dag")
-latris("project", "choose", "dag", "--why",
+latris("project", "choose", "dag", "--rationale",
        "The evidence is observational, so the fight is over confounding: the DAG says "
        "exactly what must be adjusted before any number is believed.")
 

@@ -27,7 +27,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "markov")
-latris("project", "choose", "markov", "--why",
+latris("project", "choose", "markov", "--rationale",
        "A cohort moving between health states over years, compared under two strategies on cost and QALYs.")
 
 # ── States and strategies ────────────────────────────────────────────

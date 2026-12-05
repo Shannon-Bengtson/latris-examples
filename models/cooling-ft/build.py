@@ -27,7 +27,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "fault_tree")
-latris("project", "choose", "fault_tree", "--why",
+latris("project", "choose", "fault_tree", "--rationale",
        "One undesired top event decomposed through gates to the basic events that cause it.")
 
 # ── Event types ──────────────────────────────────────────────────────
@@ -92,19 +92,19 @@ latris("ft", "analyse")
 # How sure is the headline number when the leaf probabilities are ranges?
 latris("ft", "uncertainty", "Pump A mechanical failure", "lognormal",
        "--median", "0.02", "--error-factor", "3",
-       "--reason", "Generic data, not site-specific", "--source", "oreda2015")
+       "--rationale", "Generic data, not site-specific", "--source", "oreda2015")
 latris("ft", "uncertainty", "Supply 1 fails", "lognormal",
        "--median", "0.02", "--error-factor", "3",
-       "--reason", "Generic data, not site-specific", "--source", "ieee493")
+       "--rationale", "Generic data, not site-specific", "--source", "ieee493")
 latris("ft", "uncertainty", "Supply 2 fails", "lognormal",
        "--median", "0.02", "--error-factor", "3",
-       "--reason", "Generic data, not site-specific", "--source", "ieee493")
+       "--rationale", "Generic data, not site-specific", "--source", "ieee493")
 latris("ft", "uncertainty", "Supply 3 fails", "lognormal",
        "--median", "0.03", "--error-factor", "3",
-       "--reason", "Generic data, not site-specific", "--source", "ieee493")
+       "--rationale", "Generic data, not site-specific", "--source", "ieee493")
 latris("ft", "uncertainty", "Control fault", "lognormal",
        "--median", "0.002", "--error-factor", "5",
-       "--reason", "Unverified workshop estimate; widest range of the set")
+       "--rationale", "Unverified workshop estimate; widest range of the set")
 latris("ft", "monte-carlo", "--runs", "2000")
 
 latris("finding", "add",

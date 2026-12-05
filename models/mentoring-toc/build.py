@@ -27,7 +27,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "theory_of_change")
-latris("project", "choose", "theory_of_change", "--why",
+latris("project", "choose", "theory_of_change", "--rationale",
        "Renewal turns on whether the causal story holds link by link, and the board wants "
        "to see which links are proven and which are not.")
 

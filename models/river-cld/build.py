@@ -29,7 +29,7 @@ def latris(*args: str, input: str | None = None) -> None:
 
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
-latris("project", "choose", "cld", "--why",
+latris("project", "choose", "cld", "--rationale",
        "The board's question is about what drives what, and whether the river can hold itself "
        "in a poor state. A loop map shows the feedback without needing numbers the sources don't give.")
 

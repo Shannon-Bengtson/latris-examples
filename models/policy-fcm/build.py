@@ -27,7 +27,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "fcm")
-latris("project", "choose", "fcm", "--why",
+latris("project", "choose", "fcm", "--rationale",
        "The departments disagree because each sees one edge of the system; a stakeholder "
        "map with signed weights lets the whole council watch the knock-ons settle.")
 
