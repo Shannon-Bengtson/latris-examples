@@ -28,7 +28,7 @@ def latris(*args: str, input: str | None = None) -> None:
 spec = (HERE / "spec.yaml").read_text(encoding="utf-8")
 latris("build", "--spec", "-", input=spec)
 latris("project", "select-models", "sd")
-latris("project", "choose", "sd", "--why",
+latris("project", "choose", "sd", "--rationale",
        "The question is about a stock over twenty years under feedback: recruitment, harvest "
        "pressure and the fleet's response to profit all move together.")
 
@@ -126,7 +126,7 @@ latris("evidence", "check", "Quota -> Harvest", "description", "fao2024",
 # Baseline vs a quota cut to maximum sustainable yield (~2.8 kt/yr at the
 # central growth rate).
 latris("sd", "set-scenario", "Cut quota to 2.5 kt", "--set", "Quota=2.5",
-       "--reason", "Below the central MSY estimate of 2.9 kt/yr, so the stock keeps "
+       "--rationale", "Below the central MSY estimate of 2.9 kt/yr, so the stock keeps "
                    "headroom in mediocre recruitment years.",
        "--source", "hilborn1992", "--origin", "human-elicited")
 latris("sd", "simulate", "-s", "Cut quota to 2.5 kt")
@@ -138,11 +138,11 @@ latris("sd", "loops")
 # long-run projections; catchability is the other soft number.
 latris("sd", "set-uncertainty", "Growth rate", "triangular",
        "--min", "0.2", "--mode", "0.35", "--max", "0.5",
-       "--reason", "Recruitment uncertainty dominates long-run projections.",
+       "--rationale", "Recruitment uncertainty dominates long-run projections.",
        "--source", "hilborn1992")
 latris("sd", "set-uncertainty", "Catchability", "triangular",
        "--min", "0.0005", "--mode", "0.0007", "--max", "0.0009",
-       "--reason", "Logbook-derived; coverage of the small-vessel segment is thin.")
+       "--rationale", "Logbook-derived; coverage of the small-vessel segment is thin.")
 latris("sd", "monte-carlo", "-n", "500", "-v", "Fish biomass", "-v", "Harvest")
 
 latris("finding", "add",
