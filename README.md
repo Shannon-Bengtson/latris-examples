@@ -71,6 +71,13 @@ that bumps `requirements.txt` (branch `latris-<version>`); merging it rebuilds t
 gallery. How it's started, run by hand and set up:
 [latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
 
+## Public content check
+
+`tools/check_public_content.py` scans a change for terms on a private list (server addresses,
+names, figures) that a public repository must not carry; `.github/workflows/public-content.yml`
+runs it on every pull request with the list from the `PUBLIC_CONTENT_DENYLIST` secret. Without
+the list it passes and says so. See CLAUDE.md, "This repo is public".
+
 ## The models
 
 | Slug | Domain | Formalism | Question |
