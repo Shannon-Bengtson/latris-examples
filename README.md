@@ -68,10 +68,8 @@ which GitHub Pages deploys. Secrets:
 
 After a latris release, `.github/workflows/latris-release.yml` opens a pull request
 that bumps `requirements.txt` (branch `latris-<version>`); merging it rebuilds the
-gallery. latris's Publish workflow starts it with a `latris-released`
-`repository_dispatch` once PyPI serves the version; to run it by hand:
-`gh workflow run latris-release.yml -f version=0.21.0`. It needs Settings → Actions →
-General → "Allow GitHub Actions to create and approve pull requests".
+gallery. How it's started, run by hand and set up:
+[latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
 
 ## The models
 

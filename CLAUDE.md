@@ -5,9 +5,12 @@ Notes for AI coding agents working in this repository. Start at
 
 ## How this repo connects to the others
 
+How the four repos fit together and what follows a latris release is written
+once, in latris's CLAUDE.md → ["The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
+What is this repo's own:
+
 - **latris** (public library): `requirements.txt` pins its version. After a
-  latris release, `latris-release.yml` opens the pull request that bumps it
-  (started by latris's Publish workflow, or by hand with the version).
+  latris release, `latris-release.yml` opens the pull request that bumps it.
 - **latris-app** (private): `latris-app-ref.txt` pins the app commit whose
   `latris_present` renders the report, explorer and story pages. CI installs
   it with the `GALLERY_PAT` secret; bump the ref when those pages change. That commit
