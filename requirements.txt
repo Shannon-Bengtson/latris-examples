@@ -1,5 +1,5 @@
 # The latris version the gallery is built against. After a release, latris-release.yml
 # opens the pull request that bumps it; merging that PR rebuilds the gallery.
 # [quant] brings the numeric engines (pgmpy, numpy, scipy) the analyses need.
-latris[quant]==0.23.0
+latris[quant]==0.24.0
 pyyaml>=6
