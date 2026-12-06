@@ -37,7 +37,7 @@ latris("markov", "element", "Screening programme", "strategy")
 latris("markov", "element", "No screening", "strategy")
 
 # ── Run settings: 30 annual cycles, NICE-style 3.5% discounting ─────
-latris("markov", "settings", "--cycles", "30", "--cycle-length", "1",
+latris("markov", "set-settings", "--cycles", "30", "--cycle-length", "1",
        "--time-units", "years", "--discount", "0.035", "--half-cycle",
        "--wtp", "20000", "--cost-units", "£", "--outcome-units", "QALY")
 
@@ -96,7 +96,7 @@ latris("assumption", "add", "Background (non-cancer) mortality is ignored.",
                       "all-cause mortality would move both strategies together.",
        "--target", "Dead")
 
-latris("markov", "check")
+latris("check", "structure", "--type", "markov")
 
 # ── Evidence check (verbatim support from the stored extract) ────────
 latris("evidence", "check", "Detected cancer -> Dead", "description", "mandel1993",

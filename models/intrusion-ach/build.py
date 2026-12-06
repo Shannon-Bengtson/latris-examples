@@ -114,7 +114,7 @@ rate(FWCHANGE, EXFIL, "I", "An attacker would not file the paperwork that docume
 rate(FWCHANGE, BACKUP, "CC")
 rate(FWCHANGE, VENDOR, "N")
 
-latris("ach", "check")
+latris("check", "structure", "--type", "ach")
 
 # ── Evidence: Heuer backs the disconfirmation method ─────────────────
 latris("evidence", "add", EXFIL, "description", "heuer1999")

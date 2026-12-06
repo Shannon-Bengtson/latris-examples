@@ -147,7 +147,7 @@ decisions:
     target: Native fish populations
 challenges:
   - target: Riparian vegetation cover -> Nutrient loads
-    argument: >-
+    statement: >-
       Riparian buffers cut nitrogen and sediment in a controlled indoor
       experiment, but the same study says the actual effectiveness of removal
       is greatly influenced by natural conditions, and that a high runoff flow

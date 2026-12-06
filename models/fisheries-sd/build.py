@@ -112,7 +112,7 @@ latris("sd", "set-equation", "Effort adjustment",
        "fishing_effort * adjustment_rate * (fleet_profitability / reference_profit - 1)",
        "--units", "item/year", "--origin", "human-elicited")
 
-latris("sd", "check")
+latris("check", "structure", "--type", "sd")
 
 # ── Evidence checks (verbatim support from the stored extracts) ──────
 latris("evidence", "check", "Fish biomass -> Recruitment", "description", "hilborn1992",

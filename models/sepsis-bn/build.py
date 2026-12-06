@@ -66,7 +66,7 @@ latris("bn", "set-cpt", "Elevated lactate", "--parents", "Sepsis",
        "--probs", "0.55,0.45,0.06,0.94",
        "--origin", "human-elicited", "--source", "evans2021")
 
-latris("bn", "check")
+latris("check", "structure", "--type", "bn")
 
 # ── Evidence checks (verbatim quotes from the stored extracts) ───────
 latris("evidence", "check", "Suspected infection -> Sepsis", "description", "singer2016",

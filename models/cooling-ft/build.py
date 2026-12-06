@@ -76,7 +76,7 @@ latris("assumption", "add", "Supply failures are independent of each other.",
        "--rationale", "Separate feeds and switchgear; common-cause supply failures are not yet priced.",
        "--target", "Power lost")
 
-latris("ft", "check")
+latris("check", "structure", "--type", "ft")
 
 # ── Evidence checks (verbatim support from the stored extracts) ──────
 latris("evidence", "check", "Both pumps fail -> Loss of cooling", "description", "nasa2002",
