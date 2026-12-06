@@ -45,7 +45,7 @@ python tools/build_library.py --models asia sir-epidemic
 ```
 
 Stories are AI-written (plan → approve → write, with grounding checks). Without a
-provider key the story step is skipped:
+provider key, or with `--no-stories`, the story step is skipped:
 
 ```bash
 export GEMINI_API_KEY=...             # or another provider latris supports
@@ -53,23 +53,39 @@ export GEMINI_API_KEY=...             # or another provider latris supports
 
 Models marked `status: draft` in their manifest are skipped unless `--include-drafts`.
 
-## CI (auto-publish)
+## CI: built on every pull request, published from `main`
 
-`.github/workflows/build-gallery.yml` rebuilds the gallery and the library on every push to `main`
-(or by hand), then commits the artifacts
-to `latris-site` under `examples/gallery/`, and the library's under `library/models/`,
-which GitHub Pages deploys. Secrets:
+The build is `.github/workflows/gallery.yml`, a reusable workflow; only a call with
+`publish: true` writes the stories (they are AI-written and cost money) and publishes.
 
-- `GEMINI_API_KEY` — story generation
+- **A push to `main`** (or a run by hand on `main`): `build-gallery.yml` rebuilds the
+  gallery and the library, with stories, then commits the artifacts to `latris-site`
+  under `examples/gallery/`, and the library's under `library/models/`, which GitHub
+  Pages deploys.
+- **A pull request**: `build-gallery.yml` builds the same way with `--no-stories` and
+  publishes nothing; the run keeps what it built as its `gallery` artifact. A pull
+  request from a fork has no secrets, so it builds and checks the models but renders
+  no pages.
+- **A latris release**: `.github/workflows/latris-release.yml` opens a pull request
+  that bumps `requirements.txt` (branch `latris-<version>`), builds that branch
+  without publishing, and sets the result on the pull request as the `gallery / build`
+  status (a pull request a workflow opens starts no other workflow). Merging it
+  rebuilds and publishes. How it's started, run by hand and set up:
+  [latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
+
+Every build compares the latris that the app commit in `latris-app-ref.txt` pins
+(its `backend-version.txt`) with `requirements.txt`, and warns when they differ: the
+pages are then rendered by code tested against another latris. That's expected on a
+release pull request; bump the ref once the app is re-pinned.
+
+Secrets:
+
+- `GEMINI_API_KEY` — story generation (publishing builds only)
 - `GALLERY_PAT` — a fine-grained token with read on `latris-app` (to install
-  `latris_present` at the commit pinned in `latris-app-ref.txt`; bump that when the
-  report, explorer or story pages change; the build keeps the latris version from
-  `requirements.txt` whichever version that app commit pins) and read/write on `latris-site` (to publish)
-
-After a latris release, `.github/workflows/latris-release.yml` opens a pull request
-that bumps `requirements.txt` (branch `latris-<version>`); merging it rebuilds the
-gallery. How it's started, run by hand and set up:
-[latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
+  `latris_present` at the commit pinned in `latris-app-ref.txt`, and read its latris
+  pin; bump that ref when the report, explorer or story pages change; the build keeps
+  the latris version from `requirements.txt` whichever version that app commit pins)
+  and read/write on `latris-site` (to publish)
 
 ## Public content check
 
