@@ -19,25 +19,25 @@ factors:
 links:
 - from: Strategy
   to: Demand if launched
-  reason: If we launch ourselves, demand is what we face.
+  rationale: If we launch ourselves, demand is what we face.
 - from: Strategy
   to: Demand if licensed
-  reason: If we license, the licensee faces the same demand.
+  rationale: If we license, the licensee faces the same demand.
 - from: Strategy
   to: Do nothing
-  reason: Shelve the product; walk away.
+  rationale: Shelve the product; walk away.
 - from: Demand if launched
   to: Launched, high demand
-  reason: The upside we keep for ourselves.
+  rationale: The upside we keep for ourselves.
 - from: Demand if launched
   to: Launched, low demand
-  reason: "The downside: launch costs unrecovered."
+  rationale: "The downside: launch costs unrecovered."
 - from: Demand if licensed
   to: Licensed, high demand
-  reason: Royalties follow demand.
+  rationale: Royalties follow demand.
 - from: Demand if licensed
   to: Licensed, low demand
-  reason: The royalty floor protects us.
+  rationale: The royalty floor protects us.
 sources:
 - key: clemen2013
   title: Making Hard Decisions with DecisionTools

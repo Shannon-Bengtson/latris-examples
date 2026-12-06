@@ -23,25 +23,25 @@ factors:
 links:
   - from: Age over 65
     to: Suspected infection
-    reason: Older patients present with infection more often.
+    rationale: Older patients present with infection more often.
   - from: Immunosuppression
     to: Suspected infection
-    reason: Immunosuppressed patients acquire infections more readily.
+    rationale: Immunosuppressed patients acquire infections more readily.
   - from: Suspected infection
     to: Sepsis
-    reason: Sepsis is organ dysfunction complicating infection.
+    rationale: Sepsis is organ dysfunction complicating infection.
     sources: [singer2016]
   - from: Immunosuppression
     to: Sepsis
-    reason: Immunosuppression raises the chance infection becomes sepsis.
+    rationale: Immunosuppression raises the chance infection becomes sepsis.
     sources: [evans2021]
   - from: Sepsis
     to: Rising SOFA score
-    reason: Organ dysfunction shows as a rising SOFA score.
+    rationale: Organ dysfunction shows as a rising SOFA score.
     sources: [seymour2016]
   - from: Sepsis
     to: Elevated lactate
-    reason: Hypoperfusion in sepsis raises serum lactate.
+    rationale: Hypoperfusion in sepsis raises serum lactate.
     sources: [evans2021]
 sources:
   - key: singer2016

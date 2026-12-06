@@ -43,55 +43,55 @@ links:
   - from: Riparian vegetation cover
     to: Nutrient loads
     polarity: "-"
-    reason: Vegetated buffers intercept runoff and take up nutrients before they reach the water.
+    rationale: Vegetated buffers intercept runoff and take up nutrients before they reach the water.
     confidence: high
     sources: [hu2023]
   - from: Riparian vegetation cover
     to: Turbidity
     polarity: "-"
-    reason: Roots stabilise banks and trap sediment that would otherwise cloud the water.
+    rationale: Roots stabilise banks and trap sediment that would otherwise cloud the water.
     confidence: high
     sources: [hu2023]
   - from: Nutrient loads
     to: Blue-green algal blooms
     polarity: "+"
-    reason: Blue-green algae multiply fastest in warm, still, sunny water with high levels of nitrogen and phosphorus.
+    rationale: Blue-green algae multiply fastest in warm, still, sunny water with high levels of nitrogen and phosphorus.
     confidence: high
     sources: [mdba2025algae]
   - from: Blue-green algal blooms
     to: Dissolved oxygen
     polarity: "-"
-    reason: Blooms use up the oxygen in the water, most of all at night.
+    rationale: Blooms use up the oxygen in the water, most of all at night.
     confidence: high
     sources: [mdba2025algae]
   - from: Turbidity
     to: Native fish populations
     polarity: "-"
-    reason: Suspended particles cut the light in the water and, as they settle, silt up the habitat fish depend on.
+    rationale: Suspended particles cut the light in the water and, as they settle, silt up the habitat fish depend on.
     confidence: medium
     sources: [usgs2018]
   - from: Dissolved oxygen
     to: Native fish populations
     polarity: "+"
-    reason: Fish draw their oxygen from the water through their gills; when dissolved oxygen is low they are stressed and may suffocate.
+    rationale: Fish draw their oxygen from the water through their gills; when dissolved oxygen is low they are stressed and may suffocate.
     confidence: high
     sources: [mdba2025fish]
   - from: Blue-green algal blooms
     to: Turbidity
     polarity: "+"
-    reason: Blooms put algae and organic matter into the water column, absorbing and scattering light.
+    rationale: Blooms put algae and organic matter into the water column, absorbing and scattering light.
     confidence: medium
     sources: [qld2023]
   - from: Turbidity
     to: Blue-green algal blooms
     polarity: "+"
-    reason: Turbid, nutrient-rich water favours phytoplankton over rooted plants, so the state feeds the blooms.
+    rationale: Turbid, nutrient-rich water favours phytoplankton over rooted plants, so the state feeds the blooms.
     confidence: medium
     sources: [qld2023]
   - from: Native fish populations
     to: River health
     polarity: "+"
-    reason: Native fish are one of the standard indicators the condition of a river is read through.
+    rationale: Native fish are one of the standard indicators the condition of a river is read through.
     confidence: by-definition
 sources:
   - key: mdba2025algae
