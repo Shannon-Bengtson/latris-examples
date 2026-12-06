@@ -90,7 +90,7 @@ latris("assumption", "add", "Payoffs are two-year profit in $k; risk attitude is
        "--rationale", "The committee asked for expected values, not utility-weighted ones.",
        "--target", "Strategy")
 
-latris("check", "structure", "--type", "dt")
+latris("check", "structure", "--type", "decision_tree")
 
 # ── The showcase analysis (recorded for the report) ──────────────────
 latris("dt", "analyse")

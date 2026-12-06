@@ -76,7 +76,7 @@ latris("assumption", "add", "Supply failures are independent of each other.",
        "--rationale", "Separate feeds and switchgear; common-cause supply failures are not yet priced.",
        "--target", "Power lost")
 
-latris("check", "structure", "--type", "ft")
+latris("check", "structure", "--type", "fault_tree")
 
 # ── Evidence checks (verbatim support from the stored extracts) ──────
 latris("evidence", "check", "Both pumps fail -> Loss of cooling", "description", "nasa2002",
@@ -90,22 +90,22 @@ latris("evidence", "check", "Supply 1 fails -> Power lost", "description", "iec6
 latris("ft", "analyse")
 
 # How sure is the headline number when the leaf probabilities are ranges?
-latris("ft", "uncertainty", "Pump A mechanical failure", "lognormal",
+latris("range", "set", "--type", "fault_tree", "Pump A mechanical failure", "lognormal",
        "--median", "0.02", "--error-factor", "3",
        "--rationale", "Generic data, not site-specific", "--source", "oreda2015")
-latris("ft", "uncertainty", "Supply 1 fails", "lognormal",
+latris("range", "set", "--type", "fault_tree", "Supply 1 fails", "lognormal",
        "--median", "0.02", "--error-factor", "3",
        "--rationale", "Generic data, not site-specific", "--source", "ieee493")
-latris("ft", "uncertainty", "Supply 2 fails", "lognormal",
+latris("range", "set", "--type", "fault_tree", "Supply 2 fails", "lognormal",
        "--median", "0.02", "--error-factor", "3",
        "--rationale", "Generic data, not site-specific", "--source", "ieee493")
-latris("ft", "uncertainty", "Supply 3 fails", "lognormal",
+latris("range", "set", "--type", "fault_tree", "Supply 3 fails", "lognormal",
        "--median", "0.03", "--error-factor", "3",
        "--rationale", "Generic data, not site-specific", "--source", "ieee493")
-latris("ft", "uncertainty", "Control fault", "lognormal",
+latris("range", "set", "--type", "fault_tree", "Control fault", "lognormal",
        "--median", "0.002", "--error-factor", "5",
        "--rationale", "Unverified workshop estimate; widest range of the set")
-latris("ft", "monte-carlo", "--runs", "2000")
+latris("analyse", "uncertainty", "--type", "fault_tree", "--runs", "2000")
 
 latris("finding", "add",
        "Loss of cooling is driven by single events that bypass the pump redundancy — "

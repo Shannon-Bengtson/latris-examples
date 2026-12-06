@@ -136,14 +136,14 @@ latris("sd", "loops")
 
 # How sure is the twenty-year picture? Recruitment growth dominates
 # long-run projections; catchability is the other soft number.
-latris("sd", "set-uncertainty", "Growth rate", "triangular",
+latris("range", "set", "--type", "sd", "Growth rate", "triangular",
        "--min", "0.2", "--mode", "0.35", "--max", "0.5",
        "--rationale", "Recruitment uncertainty dominates long-run projections.",
        "--source", "hilborn1992")
-latris("sd", "set-uncertainty", "Catchability", "triangular",
+latris("range", "set", "--type", "sd", "Catchability", "triangular",
        "--min", "0.0005", "--mode", "0.0007", "--max", "0.0009",
        "--rationale", "Logbook-derived; coverage of the small-vessel segment is thin.")
-latris("sd", "monte-carlo", "-n", "500", "-v", "Fish biomass", "-v", "Harvest")
+latris("analyse", "uncertainty", "--type", "sd", "--runs", "500", "--variable", "Fish biomass", "--variable", "Harvest")
 
 latris("finding", "add",
        "The current 3.5 kt cap buys a few years of full landings, then harvest slides to "

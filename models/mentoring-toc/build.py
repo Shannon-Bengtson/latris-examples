@@ -87,7 +87,7 @@ latris("toc", "test", "Grades -> School completion", "Cohort tracking",
                         "earlier cohorts.",
        "--notes", "The cohort is not old enough yet; this is the test to fund next.")
 
-latris("check", "structure", "--type", "toc")
+latris("check", "structure", "--type", "theory_of_change")
 
 # ── Evidence check (verbatim support from the stored extract) ────────
 latris("evidence", "check", "Students mentored -> School attendance", "description", "dubois2011",

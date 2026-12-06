@@ -84,13 +84,13 @@ latris("bn", "query", "--evidence", "Rising SOFA score=yes", "--evidence", "Elev
 # The most likely explanation when sepsis is confirmed.
 latris("bn", "explain", "--evidence", "Sepsis=yes")
 # Which CPT parameters move the answer most.
-latris("bn", "sensitivity", "Sepsis", "--state", "yes", "--top", "8")
+latris("analyse", "sensitivity", "--type", "bn", "--method", "tornado", "--target", "Sepsis", "--state", "yes")
 # How sure is the key posterior when the tables are estimates?
-latris("bn", "set-uncertainty", "Sepsis", "--n", "40",
+latris("range", "set", "--type", "bn", "Sepsis", "--n", "40",
        "--rationale", "Progression rates elicited from the literature, not local data")
-latris("bn", "set-uncertainty", "Rising SOFA score", "--n", "100",
+latris("range", "set", "--type", "bn", "Rising SOFA score", "--n", "100",
        "--rationale", "Sensitivity/specificity from the Sepsis-3 derivation cohort")
-latris("bn", "monte-carlo", "Sepsis", "--state", "yes",
+latris("analyse", "uncertainty", "--type", "bn", "--target", "Sepsis", "--state", "yes",
        "--evidence", "Rising SOFA score=yes", "--runs", "500")
 
 latris("finding", "add",
