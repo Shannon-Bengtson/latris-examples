@@ -27,30 +27,30 @@ factors:
 links:
   - from: Fish biomass
     to: Recruitment
-    reason: Larger spawning stock produces more recruits.
+    rationale: Larger spawning stock produces more recruits.
     sources: [hilborn1992]
   - from: Fish biomass
     to: Harvest
-    reason: Catch per unit effort rises with stock size.
+    rationale: Catch per unit effort rises with stock size.
   - from: Quota
     to: Harvest
-    reason: The quota caps the legal harvest.
+    rationale: The quota caps the legal harvest.
     sources: [fao2024]
-  - {from: Harvest, to: Fleet profitability, reason: Landings drive vessel revenue.}
-  - {from: Fishing effort, to: Fleet profitability, reason: Every vessel costs money to keep fishing.}
+  - {from: Harvest, to: Fleet profitability, rationale: Landings drive vessel revenue.}
+  - {from: Fishing effort, to: Fleet profitability, rationale: Every vessel costs money to keep fishing.}
   - from: Fishing effort
     to: Harvest
-    reason: More vessels catch more, where the quota allows.
-  - {from: Fishing effort, to: Effort adjustment, reason: Entry and exit scale with the size of the fleet.}
-  - {from: Fleet profitability, to: Effort adjustment, reason: Profits attract vessels; losses drive them out.}
-  - {from: Growth rate, to: Recruitment, reason: The stock's intrinsic growth rate.}
-  - {from: Carrying capacity, to: Recruitment, reason: Recruitment falls as the stock nears its limit.}
-  - {from: Mortality rate, to: Natural mortality, reason: Background deaths outside the fishery.}
-  - {from: Catchability, to: Harvest, reason: How much stock one vessel catches in a year.}
-  - {from: Price, to: Fleet profitability, reason: Landed value per tonne.}
-  - {from: Cost per vessel, to: Fleet profitability, reason: Annual cost of keeping a vessel fishing.}
-  - {from: Adjustment rate, to: Effort adjustment, reason: How fast the fleet enters and exits.}
-  - {from: Reference profit, to: Effort adjustment, reason: The profit level effort adjusts toward.}
+    rationale: More vessels catch more, where the quota allows.
+  - {from: Fishing effort, to: Effort adjustment, rationale: Entry and exit scale with the size of the fleet.}
+  - {from: Fleet profitability, to: Effort adjustment, rationale: Profits attract vessels; losses drive them out.}
+  - {from: Growth rate, to: Recruitment, rationale: The stock's intrinsic growth rate.}
+  - {from: Carrying capacity, to: Recruitment, rationale: Recruitment falls as the stock nears its limit.}
+  - {from: Mortality rate, to: Natural mortality, rationale: Background deaths outside the fishery.}
+  - {from: Catchability, to: Harvest, rationale: How much stock one vessel catches in a year.}
+  - {from: Price, to: Fleet profitability, rationale: Landed value per tonne.}
+  - {from: Cost per vessel, to: Fleet profitability, rationale: Annual cost of keeping a vessel fishing.}
+  - {from: Adjustment rate, to: Effort adjustment, rationale: How fast the fleet enters and exits.}
+  - {from: Reference profit, to: Effort adjustment, rationale: The profit level effort adjusts toward.}
 sources:
   - key: fao2024
     title: The State of World Fisheries and Aquaculture 2024

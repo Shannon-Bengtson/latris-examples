@@ -67,8 +67,8 @@ latris("dt", "branch", "Demand if licensed -> Licensed, low demand",
 
 # Name the shared uncertainty so both chance nodes are priced together
 # for the value of information.
-latris("dt", "uncertainty", "Demand if launched", "Demand")
-latris("dt", "uncertainty", "Demand if licensed", "Demand")
+latris("dt", "share-chance", "Demand if launched", "Demand")
+latris("dt", "share-chance", "Demand if licensed", "Demand")
 
 # ── Payoffs ($k, first two years, from the finance model) ───────────
 latris("dt", "payoff", "Launched, high demand", "1200",
@@ -90,7 +90,7 @@ latris("assumption", "add", "Payoffs are two-year profit in $k; risk attitude is
        "--rationale", "The committee asked for expected values, not utility-weighted ones.",
        "--target", "Strategy")
 
-latris("dt", "check")
+latris("check", "structure", "--type", "decision_tree")
 
 # ── The showcase analysis (recorded for the report) ──────────────────
 latris("dt", "analyse")

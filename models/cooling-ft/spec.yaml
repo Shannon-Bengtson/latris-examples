@@ -22,39 +22,39 @@ factors:
 links:
   - from: Both pumps fail
     to: Loss of cooling
-    reason: With no pump circulating coolant, cooling is lost.
+    rationale: With no pump circulating coolant, cooling is lost.
     sources: [nasa2002]
   - from: Control fault
     to: Loss of cooling
-    reason: The shared controller can stop both pumps at once.
+    rationale: The shared controller can stop both pumps at once.
   - from: Pump A fails
     to: Both pumps fail
-    reason: One side of the redundant pair.
+    rationale: One side of the redundant pair.
   - from: Pump B fails
     to: Both pumps fail
-    reason: The other side of the redundant pair.
+    rationale: The other side of the redundant pair.
   - from: Pump A mechanical failure
     to: Pump A fails
-    reason: An internal fault in pump A.
+    rationale: An internal fault in pump A.
   - from: Power lost
     to: Pump A fails
-    reason: Pump A loses its power supply — a cause shared with pump B.
+    rationale: Pump A loses its power supply — a cause shared with pump B.
   - from: Pump B mechanical failure
     to: Pump B fails
-    reason: An internal fault in pump B.
+    rationale: An internal fault in pump B.
   - from: Power lost
     to: Pump B fails
-    reason: Pump B loses the same shared power supply.
+    rationale: Pump B loses the same shared power supply.
   - from: Supply 1 fails
     to: Power lost
-    reason: One of three supplies; any two can carry the load.
+    rationale: One of three supplies; any two can carry the load.
     sources: [iec61025]
   - from: Supply 2 fails
     to: Power lost
-    reason: One of three supplies; any two can carry the load.
+    rationale: One of three supplies; any two can carry the load.
   - from: Supply 3 fails
     to: Power lost
-    reason: One of three supplies; any two can carry the load.
+    rationale: One of three supplies; any two can carry the load.
 sources:
   - key: nasa2002
     title: Fault Tree Handbook with Aerospace Applications

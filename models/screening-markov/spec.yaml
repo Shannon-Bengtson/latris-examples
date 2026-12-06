@@ -16,16 +16,16 @@ factors:
 links:
 - from: Healthy
   to: Undetected cancer
-  reason: Incidence in the unscreened cohort.
+  rationale: Incidence in the unscreened cohort.
 - from: Undetected cancer
   to: Detected cancer
-  reason: Screening or symptoms bring diagnosis.
+  rationale: Screening or symptoms bring diagnosis.
 - from: Undetected cancer
   to: Dead
-  reason: Late-stage mortality.
+  rationale: Late-stage mortality.
 - from: Detected cancer
   to: Dead
-  reason: Earlier detection improves survival.
+  rationale: Earlier detection improves survival.
   sources: [mandel1993]
 sources:
 - key: mandel1993

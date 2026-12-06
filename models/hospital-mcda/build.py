@@ -85,7 +85,7 @@ for option, values in SCORES.items():
             args.append("--verified")
         latris("mcda", "score", option, criterion, str(value), *args)
 
-latris("mcda", "check")
+latris("check", "structure", "--type", "mcda")
 
 # ── Evidence: the ISPOR report backs the weighting method ────────────
 latris("evidence", "add", "Build cost", "description", "thokala2016")

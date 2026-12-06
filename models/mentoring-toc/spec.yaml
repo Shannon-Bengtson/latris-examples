@@ -17,20 +17,20 @@ factors:
 links:
 - from: Mentor training
   to: Weekly mentoring sessions
-  reason: Trained mentors deliver consistent sessions.
+  rationale: Trained mentors deliver consistent sessions.
 - from: Weekly mentoring sessions
   to: Students mentored
-  reason: Sessions are the programme's output.
+  rationale: Sessions are the programme's output.
 - from: Students mentored
   to: School attendance
-  reason: A trusted adult expecting you at school gets you there.
+  rationale: A trusted adult expecting you at school gets you there.
   sources: [dubois2011]
 - from: School attendance
   to: Grades
-  reason: Attendance is a precondition for learning.
+  rationale: Attendance is a precondition for learning.
 - from: Grades
   to: School completion
-  reason: Passing grades keep students enrolled.
+  rationale: Passing grades keep students enrolled.
 sources:
 - key: dubois2011
   title: How Effective Are Mentoring Programs for Youth? A Meta-Analytic Review

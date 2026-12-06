@@ -16,20 +16,20 @@ factors:
   - label: Household transport costs
   - label: Electricity demand
 links:
-  - {from: EV subsidy, to: EV adoption, reason: A lower purchase price speeds uptake.}
-  - {from: EV adoption, to: Tailpipe emissions, reason: Each EV replaces a combustion vehicle.}
-  - {from: Tailpipe emissions, to: Air quality, reason: Fewer emissions improve urban air.}
-  - {from: Air quality, to: Respiratory illness, reason: Cleaner air reduces respiratory disease.}
-  - {from: EV adoption, to: Congestion, reason: Subsidised vehicles add to total vehicle stock.}
-  - {from: EV adoption, to: Household transport costs, reason: Running costs fall but purchase prices bind.}
-  - {from: EV adoption, to: Electricity demand, reason: Charging adds to peak load.}
+  - {from: EV subsidy, to: EV adoption, rationale: A lower purchase price speeds uptake.}
+  - {from: EV adoption, to: Tailpipe emissions, rationale: Each EV replaces a combustion vehicle.}
+  - {from: Tailpipe emissions, to: Air quality, rationale: Fewer emissions improve urban air.}
+  - {from: Air quality, to: Respiratory illness, rationale: Cleaner air reduces respiratory disease.}
+  - {from: EV adoption, to: Congestion, rationale: Subsidised vehicles add to total vehicle stock.}
+  - {from: EV adoption, to: Household transport costs, rationale: Running costs fall but purchase prices bind.}
+  - {from: EV adoption, to: Electricity demand, rationale: Charging adds to peak load.}
   - from: Congestion
     to: Household transport costs
-    reason: Time and fuel lost in traffic cost households money.
+    rationale: Time and fuel lost in traffic cost households money.
     sources: [gray2015]
   - from: Household transport costs
     to: EV adoption
-    reason: High running costs push households toward cheaper-to-run vehicles.
+    rationale: High running costs push households toward cheaper-to-run vehicles.
 sources:
   - key: kosko1986
     title: Fuzzy Cognitive Maps
