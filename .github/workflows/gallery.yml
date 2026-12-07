@@ -1,0 +1,127 @@
+name: Gallery build
+
+# The build of the gallery and the library, called by build-gallery.yml (on a
+# push to main, by hand, and on pull requests) and by latris-release.yml (on
+# the release branch). Only a call with `publish: true` writes stories (they
+# are AI-written and cost money) and pushes the result to latris-site; every
+# other build uploads it as a run artifact to look at.
+
+on:
+  workflow_call:
+    inputs:
+      publish:
+        description: "Write the stories and push the result to latris-site."
+        type: boolean
+        default: false
+      ref:
+        description: "Branch or commit to build; the caller's commit when empty."
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GALLERY_PAT: ${{ secrets.GALLERY_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install latris
+        run: pip install -r requirements.txt
+
+      # A pull request from a fork has no secrets: the models are still built and
+      # checked, and build_all.py renders nothing (it says so).
+      - name: Install latris_present (private app repo)
+        run: |
+          if [ -z "$GALLERY_PAT" ]; then
+            echo "::warning::No GALLERY_PAT: building the models without rendering their pages."
+            exit 0
+          fi
+          pip install "git+https://x-access-token:${GALLERY_PAT}@github.com/Shannon-Bengtson/latris-app.git@$(cat latris-app-ref.txt)"
+
+      # The app pins its own latris version, so installing it can replace the one
+      # requirements.txt asks for. Put that one back and check it.
+      - name: Keep the latris version from requirements.txt
+        run: |
+          pip install -r requirements.txt
+          want=$(sed -n -E 's/^latris\[quant\]==(.*)$/\1/p' requirements.txt)
+          have=$(python -c "import latris; print(latris.__version__)")
+          [ "$want" = "$have" ] || { echo "::error::latris ${have} is installed, requirements.txt pins ${want}."; exit 1; }
+
+      # The app commit in latris-app-ref.txt was tested against its own latris pin.
+      # A difference is expected on a release pull request (the app is re-pinned in
+      # its own pull request, and the ref here bumped after that), so it's a warning.
+      - name: Compare the app's latris pin
+        if: env.GALLERY_PAT != ''
+        run: |
+          want=$(sed -n -E 's/^latris\[quant\]==(.*)$/\1/p' requirements.txt)
+          app=$(curl -sf -H "Authorization: Bearer ${GALLERY_PAT}" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/Shannon-Bengtson/latris-app/contents/backend-version.txt?ref=$(cat latris-app-ref.txt)" | tr -d '[:space:]') \
+            || { echo "::warning::Couldn't read the app's backend-version.txt at $(cat latris-app-ref.txt)."; exit 0; }
+          if [ "$app" != "$want" ]; then
+            echo "::warning::latris-app-ref.txt names an app commit that pins latris ${app}; requirements.txt pins ${want}. The pages are rendered by code tested against ${app}: bump the ref once the app is re-pinned."
+          else
+            echo "The app commit pins latris ${app}, as requirements.txt does."
+          fi
+
+      - name: Build the gallery
+        env:
+          GEMINI_API_KEY: ${{ inputs.publish && secrets.GEMINI_API_KEY || '' }}
+          GIT_AUTHOR_NAME: latris-examples
+          GIT_AUTHOR_EMAIL: examples@latris.app
+          GIT_COMMITTER_NAME: latris-examples
+          GIT_COMMITTER_EMAIL: examples@latris.app
+        run: python tools/build_all.py --out dist ${{ !inputs.publish && '--no-stories' || '' }}
+
+      - name: Build the library
+        env:
+          GIT_AUTHOR_NAME: latris-examples
+          GIT_AUTHOR_EMAIL: examples@latris.app
+          GIT_COMMITTER_NAME: latris-examples
+          GIT_COMMITTER_EMAIL: examples@latris.app
+        # Writes nothing with a latris from before the library; the publish step then leaves library/ alone.
+        run: python tools/build_library.py --out dist-library
+
+      - name: Keep the build to look at
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery
+          path: |
+            dist
+            dist-library
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publish to latris-site
+        if: ${{ inputs.publish }}
+        run: |
+          # Clone outside the checkout: this repo has its own site/ folder.
+          SITE="$RUNNER_TEMP/latris-site"
+          git clone --depth 1 "https://x-access-token:${GALLERY_PAT}@github.com/Shannon-Bengtson/latris-site.git" "$SITE"
+          mkdir -p "$SITE/examples/gallery"
+          rsync -a --delete dist/ "$SITE/examples/gallery/"
+          if [ -f dist-library/library.json ]; then
+            mkdir -p "$SITE/library/models"
+            rsync -a --delete dist-library/ "$SITE/library/models/"
+          fi
+          cd "$SITE"
+          git config user.name "latris-examples bot"
+          git config user.email "examples@latris.app"
+          git add examples/gallery
+          [ -d library/models ] && git add library/models
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Rebuild examples gallery and library ($(date -u +%Y-%m-%d))"
+            git push
+          fi

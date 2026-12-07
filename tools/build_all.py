@@ -4,7 +4,8 @@ For each ``models/<slug>/`` this pipeline:
 
 1. creates a fresh latris project in a temp dir (``latris.operations.init``),
 2. runs the model's ``build.py`` (structure, evidence, parameters, analyses),
-3. initialises the interpretation so claims reach the report and the story,
+3. initialises the interpretation (unless build.py already did) and refreshes
+   its claims, so they reach the report and the story,
 4. renders three self-contained artifacts with the app's ``latris_present``
    (skipped, with a warning, when it isn't installed):
 
@@ -17,12 +18,15 @@ For each ``models/<slug>/`` this pipeline:
 
 Stories are AI-written (plan -> approve -> write). Without a provider key the
 story step is skipped with a warning; set GEMINI_API_KEY to enable it.
+``--no-stories`` skips them with a key too: a build that won't be published
+(a pull request's) doesn't pay for them.
 
 Usage:
     python tools/build_all.py                     # every live model
     python tools/build_all.py --models sepsis-bn  # one model
     python tools/build_all.py --include-drafts    # drafts too
     python tools/build_all.py --keep-work         # keep the temp projects
+    python tools/build_all.py --no-stories        # no AI stories, key or not
 """
 
 from __future__ import annotations
@@ -78,10 +82,21 @@ def build_project(slug: str, spec_dir: Path, work: Path) -> Path:
                           text=True, capture_output=True)
     if proc.returncode != 0:
         raise RuntimeError(f"build.py failed:\n{proc.stdout}\n{proc.stderr}")
-    # Interpretation: claims feed both the report and the story's sources.
-    latris_cli(root, "interpret", "initialise", check=False)
-    latris_cli(root, "interpret", "refresh-claims", check=False)
+    # Interpretation: claims feed both the report and the story's sources. A model's build.py that writes
+    # prose has initialised it already; the claims are refreshed either way, against the model as built.
+    from latris.repo.layout import ProjectPaths
+
+    if not ProjectPaths(root).interpretation_yaml.exists():
+        interpret(root, "initialise")
+    interpret(root, "refresh-claims")
     return root
+
+
+def interpret(root: Path, step: str) -> None:
+    """``latris interpret <step>``; a failure fails the model's build, with what latris said."""
+    proc = latris_cli(root, "interpret", step, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"latris interpret {step} failed:\n{proc.stdout}\n{proc.stderr}")
 
 
 def render_report(root: Path, manifest: dict, out: Path) -> None:
@@ -160,7 +175,7 @@ def build_one(spec_dir: Path, args: argparse.Namespace, dist: Path, work: Path) 
             render_story(root, manifest, out)
             entry["artifacts"]["story"] = f"{slug}/story.html"
         else:
-            print("    story skipped (no AI provider key)")
+            print(f"    story skipped ({args.no_story_reason})")
     else:
         print("    rendering skipped (latris_present not installed)")
     return entry
@@ -172,10 +187,12 @@ def main() -> int:
     ap.add_argument("--include-drafts", action="store_true", help="build status: draft models too")
     ap.add_argument("--out", default=str(REPO / "dist"))
     ap.add_argument("--keep-work", action="store_true")
+    ap.add_argument("--no-stories", action="store_true", help="skip the AI-written stories even with a key")
     args = ap.parse_args()
 
     args.present = have_present()
-    args.stories = have_ai_key()
+    args.stories = have_ai_key() and not args.no_stories
+    args.no_story_reason = "--no-stories" if args.no_stories else "no AI provider key"
     if not args.present:
         print("WARNING: latris_present not installed — building models but rendering nothing.")
         print("         Install the app's package: pip install -e ../latris-app")

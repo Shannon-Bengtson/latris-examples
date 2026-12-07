@@ -10,7 +10,10 @@ name: Latris release
 #
 # Needs Settings → Actions → General → "Allow GitHub Actions to create and
 # approve pull requests". A PR opened with the workflow's own token starts no
-# other workflow; this repo runs nothing on pull requests, so that's fine.
+# other workflow, so the pull_request build in build-gallery.yml doesn't run on
+# it: the `build` job below builds the branch here (gallery.yml, no publishing,
+# no stories) and `report` sets the result as the `gallery / build` status on
+# the pull request's commit.
 
 on:
   repository_dispatch:
@@ -25,6 +28,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
 
 concurrency:
   group: latris-release
@@ -33,6 +37,9 @@ concurrency:
 jobs:
   pin:
     runs-on: ubuntu-latest
+    outputs:
+      branch: ${{ steps.pr.outputs.branch }}
+      sha: ${{ steps.pr.outputs.sha }}
     env:
       VERSION: ${{ github.event.client_payload.version || inputs.version }}
       NOTES: ${{ github.event.client_payload.notes }}
@@ -56,6 +63,7 @@ jobs:
             || { echo "::error::No latris[quant]== line in requirements.txt to bump."; exit 1; }
 
       - name: Open the pull request
+        id: pr
         run: |
           branch="latris-${VERSION}"
           if git diff --quiet; then
@@ -85,3 +93,34 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
           url="$(gh pr create --head "$branch" --title "Build against latris ${VERSION}" --body-file "$RUNNER_TEMP/body.md")"
           echo "Opened ${url}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "branch=${branch}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # The pull request's build: the same as a merge would run, without publishing.
+  build:
+    needs: pin
+    if: needs.pin.outputs.branch != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/gallery.yml
+    with:
+      ref: ${{ needs.pin.outputs.branch }}
+      publish: false
+    secrets: inherit
+
+  report:
+    needs: [pin, build]
+    if: always() && needs.pin.outputs.sha != ''
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ needs.pin.outputs.sha }}
+      RESULT: ${{ needs.build.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Set the build's status on the pull request
+        run: |
+          if [ "$RESULT" = "success" ]; then state=success; text="The gallery builds against this latris."
+          else state=failure; text="The gallery build ${RESULT}: see the run."; fi
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" -f state="$state" \
+            -f context="gallery / build" -f description="$text" -f target_url="$RUN_URL"

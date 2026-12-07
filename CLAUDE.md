@@ -36,10 +36,13 @@ content only, see below). Don't keep to-do lists in Markdown here.
 ## Publishing is the founder's call
 
 A push or merge to `main` runs `build-gallery.yml`, which rebuilds every model
-and pushes the result to latris-site, which publishes it to latris.app. Work on
-a branch and open a pull request; don't push or merge to `main` until the
-founder says to. After a latris release, bumping `requirements.txt` is a pull
-request too; `latris-release.yml` opens it, and never merges it.
+and pushes the result to latris-site, which publishes it to latris.app. A pull
+request runs the same build (`gallery.yml`) without stories or publishing, so a
+change is checked before it merges. Work on a branch and open a pull request;
+don't push or merge to `main` until the founder says to. After a latris release,
+bumping `requirements.txt` is a pull request too; `latris-release.yml` opens it,
+builds it (the `gallery / build` status on the pull request), and never merges
+it.
 
 ## This repo is public
 
