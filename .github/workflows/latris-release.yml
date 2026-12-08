@@ -5,8 +5,12 @@ name: Latris release
 # with a `latris-released` repository_dispatch once PyPI serves the version;
 # run it by hand (Actions → Latris release → Run workflow) to redo one.
 #
-# Nothing merges by itself: merging the PR rebuilds the gallery and publishes
-# it to latris.app, which is the founder's call.
+# The pull request merges itself once the gallery has built against the new
+# latris (the `build` job): it is only the pin this run made, and the founder's
+# go-ahead was merging the change into latris. The `report` job then starts
+# build-gallery.yml on main, which rebuilds every model and publishes the
+# gallery to latris.app. It waits for a person when the build fails, when
+# someone added a commit to the branch, or when it is labelled `hold`.
 #
 # Needs Settings → Actions → General → "Allow GitHub Actions to create and
 # approve pull requests". A PR opened with the workflow's own token starts no
@@ -82,6 +86,7 @@ jobs:
           {
             echo "Builds the gallery against latris ${VERSION}, [released on PyPI](https://pypi.org/project/latris/${VERSION}/)."
             echo "Merging rebuilds every model and publishes the gallery to latris.app."
+            echo "It merges itself once the gallery builds against this latris; label it \`hold\` to stop that."
             echo
             if [ -n "$NOTES" ]; then
               printf '%s\n' "$NOTES"
@@ -112,9 +117,15 @@ jobs:
     needs: [pin, build]
     if: always() && needs.pin.outputs.sha != ''
     runs-on: ubuntu-latest
+    permissions:
+      actions: write        # start build-gallery.yml after the merge
+      contents: write       # merge the pull request
+      pull-requests: write
+      statuses: write
     env:
       GH_TOKEN: ${{ github.token }}
       SHA: ${{ needs.pin.outputs.sha }}
+      BRANCH: ${{ needs.pin.outputs.branch }}
       RESULT: ${{ needs.build.result }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -124,3 +135,22 @@ jobs:
           else state=failure; text="The gallery build ${RESULT}: see the run."; fi
           gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" -f state="$state" \
             -f context="gallery / build" -f description="$text" -f target_url="$RUN_URL"
+
+      # A merge made with a workflow's token starts no other workflow, so the
+      # build that publishes the gallery is started here.
+      - name: Merge it, and publish the gallery
+        if: needs.build.result == 'success'
+        run: |
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number,headRefOid,labels --jq '.[0] // empty')"
+          [ -n "$pr" ] || { say "No open pull request from ${BRANCH}; nothing to merge."; exit 0; }
+          number="$(jq -r .number <<< "$pr")"
+          if [ "$(jq -r .headRefOid <<< "$pr")" != "$SHA" ]; then
+            say "Not merged: #${number} has commits this run didn't make, so it waits for a person."; exit 0
+          fi
+          if jq -e '.labels | map(.name) | index("hold")' <<< "$pr" > /dev/null; then
+            say "Not merged: #${number} is labelled hold, so it waits for a person."; exit 0
+          fi
+          gh pr merge "$number" -R "$GITHUB_REPOSITORY" --squash --match-head-commit "$SHA"
+          gh workflow run build-gallery.yml -R "$GITHUB_REPOSITORY" --ref main
+          say "Merged #${number} and started the gallery build on main, which publishes it."
