@@ -40,8 +40,14 @@ holds here. A minor choice (one later pull request could change it, nobody
 outside the repo affected) is made and listed in the pull request under
 `## Choices I made`. A significant one isn't made: open an issue labelled
 `decision` with the options and your recommendation, and finish the rest of
-the work. Here, also significant: which models the gallery shows, a model's published figures or sources, and the pins (`requirements.txt`, `latris-app-ref.txt`) outside a release's own follow-up. A
-question that isn't engineering is never asked in a public repo.
+the work. Here, also significant: which models the gallery shows, a model's published figures or sources, and the pins (`requirements.txt`, `latris-app-ref.txt`) outside a release's own follow-up.
+
+Where the issue goes: a decision about engineering or content (what a page
+or a model says, what is built and how) is asked in an issue here, labelled
+`decision`. One that can't be asked without the business behind it (who the
+product is for, what it costs, how it is sold) is never asked here or in any
+public repo: it goes in the private app repository's issues, and nothing
+public says more than that a decision is waiting.
 
 ## Publishing is the founder's call
 
