@@ -64,11 +64,11 @@ latris("markov", "transition", "Undetected cancer -> Dead", "0.08",
 # Minnesota trial measured the mortality benefit of earlier detection.
 latris("markov", "transition", "Detected cancer -> Dead", "0.05",
        "--strategy", "No screening", "--source", "mandel1993",
-       "--origin", "human-elicited", "--verified",
+       "--origin", "human-elicited", "--checked",
        "--notes", "Baseline annual mortality after symptomatic diagnosis.")
 latris("markov", "transition", "Detected cancer -> Dead", "0.0335",
        "--strategy", "Screening programme", "--source", "mandel1993",
-       "--origin", "human-elicited", "--verified",
+       "--origin", "human-elicited", "--checked",
        "--notes", "Baseline x (1 - 0.33): the trial's 33% mortality reduction from annual screening.")
 
 # ── Rewards: utility per year and cost per cycle ─────────────────────

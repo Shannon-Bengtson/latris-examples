@@ -78,7 +78,7 @@ def rate(item, hypothesis, rating, rationale=None, verified=False):
     if rationale:
         args += ["--rationale", rationale]
     if verified:
-        args.append("--verified")
+        args.append("--checked")
     latris("ach", "rate", *args)
 
 # Timing of the change window
