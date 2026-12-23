@@ -82,7 +82,7 @@ for option, values in SCORES.items():
         origin, verified, notes = PROVENANCE[criterion]
         args = ["--origin", origin, "--notes", notes]
         if verified:
-            args.append("--verified")
+            args.append("--checked")
         latris("mcda", "score", option, criterion, str(value), *args)
 
 latris("check", "structure", "--type", "mcda")
