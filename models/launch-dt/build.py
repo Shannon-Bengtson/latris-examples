@@ -50,19 +50,19 @@ latris("dt", "branch", "Strategy -> Do nothing", "--label", "Do nothing")
 # The sales team's estimate from trial conversions; not yet validated.
 latris("dt", "branch", "Demand if launched -> Launched, high demand",
        "--label", "High demand", "--probability", "0.4",
-       "--origin", "human-elicited", "--unverified",
+       "--origin", "human-elicited", "--unchecked",
        "--notes", "Sales team estimate from pilot conversions.")
 latris("dt", "branch", "Demand if launched -> Launched, low demand",
        "--label", "Low demand", "--probability", "0.6",
-       "--origin", "human-elicited", "--unverified",
+       "--origin", "human-elicited", "--unchecked",
        "--notes", "Complement of the high-demand estimate.")
 latris("dt", "branch", "Demand if licensed -> Licensed, high demand",
        "--label", "High demand", "--probability", "0.4",
-       "--origin", "human-elicited", "--unverified",
+       "--origin", "human-elicited", "--unchecked",
        "--notes", "Same underlying market, same probability.")
 latris("dt", "branch", "Demand if licensed -> Licensed, low demand",
        "--label", "Low demand", "--probability", "0.6",
-       "--origin", "human-elicited", "--unverified",
+       "--origin", "human-elicited", "--unchecked",
        "--notes", "Same underlying market, same probability.")
 
 # Name the shared uncertainty so both chance nodes are priced together

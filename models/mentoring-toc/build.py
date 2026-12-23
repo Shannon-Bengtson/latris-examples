@@ -41,11 +41,11 @@ latris("toc", "level", "School completion", "impact")
 
 # ── Priors on every link, with provenance ────────────────────────────
 latris("toc", "prior", "Mentor training -> Weekly mentoring sessions", "0.85",
-       "--source", "dubois2011", "--origin", "human-elicited", "--verified",
+       "--source", "dubois2011", "--origin", "human-elicited", "--checked",
        "--notes", "Programme design requires weekly sessions; the meta-analysis finds training "
                   "among the practices behind stronger effects.")
 latris("toc", "prior", "Weekly mentoring sessions -> Students mentored", "0.9",
-       "--origin", "human-direct", "--verified",
+       "--origin", "human-direct", "--checked",
        "--notes", "Delivery is tracked; reaching students is not the risky part.")
 latris("toc", "prior", "Students mentored -> School attendance", "0.6",
        "--source", "dubois2011", "--origin", "human-elicited",
@@ -64,13 +64,13 @@ latris("toc", "test", "Mentor training -> Weekly mentoring sessions", "Session l
        "--if-true", "0.95", "--if-false", "0.3", "--found",
        "--description", "Weekly session logs signed by trained mentors.",
        "--notes", "Logs on file for nine of ten mentors, covering the full year.",
-       "--verified")
+       "--checked")
 # Passed: doubly decisive on reach.
 latris("toc", "test", "Weekly mentoring sessions -> Students mentored", "Mentoring registers",
        "--if-true", "0.95", "--if-false", "0.1", "--found",
        "--description", "Registers showing students with ten or more sessions.",
        "--notes", "212 students met the threshold this year.",
-       "--verified")
+       "--checked")
 # Passed: straw in the wind on the attendance link — the register data
 # carries the weight here (see toc impact below).
 latris("toc", "test", "Students mentored -> School attendance", "Attendance comparison",
