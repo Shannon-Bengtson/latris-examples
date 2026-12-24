@@ -42,6 +42,7 @@ jobs:
         run: |
           for try in $(seq 1 20); do
             pip install -r requirements.txt && exit 0
+            [ "$try" -lt 20 ] || break
             echo "Install failed (try ${try} of 20); trying again in 30 seconds."
             sleep 30
           done
