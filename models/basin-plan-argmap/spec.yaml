@@ -64,7 +64,7 @@ factors:
       recommended responses. Side: the Authority. Kind: a claim of fact (a
       prediction). South Australia's submission says the opposite.
     sources: [mdba2026summary]
-  - label: "More held water does not fix low flows after dry spells"
+  - label: "More held water is not the most effective answer to low flows after dry spells"
     description: >-
       The Authority's reason for rule changes in the northern Basin. Side:
       the Authority. Kind: a claim of fact.
@@ -149,7 +149,7 @@ links:
   - {from: "The package can deliver the outcomes without more recovery to 2036", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026summary]}
   - {from: "Outcomes, not volumes, are the measure of the Plan", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026review]}
   - {from: "Buybacks harm regional communities (NSW Government)", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026heard]}
-  - {from: "More held water does not fix low flows after dry spells", to: "Non-volumetric measures are the most effective response", sources: [mdba2026review]}
+  - {from: "More held water is not the most effective answer to low flows after dry spells", to: "Non-volumetric measures are the most effective response", sources: [mdba2026review]}
   - {from: "Agreed responses would be enforceable through water resource plans", to: "The package can deliver the outcomes without more recovery to 2036", sources: [mdba2026summary]}
   # The objections to the direction.
   - {from: "The law requires the shortfall to be met by water recovery", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [sa2026release]}
@@ -177,7 +177,7 @@ argument_map:
     - {node: "More water recovery would be untargeted and less cost-effective", type: claim}
     - {node: "Water recovery has hit small irrigation communities hardest", type: claim}
     - {node: "The package can deliver the outcomes without more recovery to 2036", type: claim}
-    - {node: "More held water does not fix low flows after dry spells", type: claim}
+    - {node: "More held water is not the most effective answer to low flows after dry spells", type: claim}
     - {node: "Outcomes, not volumes, are the measure of the Plan", type: claim}
     - {node: "Change the law to allow non-volumetric responses", type: claim}
     - {node: "Agreed responses would be enforceable through water resource plans", type: claim}
@@ -209,7 +209,7 @@ argument_map:
     - link: "Buybacks harm regional communities (NSW Government) -> Meet the remaining risks with non-volumetric measures, not more water recovery"
       relation: supports
       warrant: "New South Wales gives the harm, and the scope to use existing water better, as its reasons against buybacks."
-    - link: "More held water does not fix low flows after dry spells -> Non-volumetric measures are the most effective response"
+    - link: "More held water is not the most effective answer to low flows after dry spells -> Non-volumetric measures are the most effective response"
       relation: supports
       warrant: "One of the risks the assessments found, and the Authority's reason rules address it better than held water."
     - link: "Agreed responses would be enforceable through water resource plans -> The package can deliver the outcomes without more recovery to 2036"

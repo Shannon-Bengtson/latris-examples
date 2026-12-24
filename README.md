@@ -123,9 +123,13 @@ link needs a source whose text you have read, an extract and a check. Its
 findings are left as drafts, because approving a finding is for a person.
 
 `basin-plan-argmap` is the one model about a real, current public decision, and
-it has no illustrative numbers: every claim and every link is a position one of
-the parties has published, cited to a public primary document and checked
-against a quote from the extract kept in `spec.yaml`, the same way. It lays out
+it has no illustrative numbers: every claim is a position one of the parties
+has published, and every claim and every link is cited to a public primary
+document and checked against a quote from the extract kept in `spec.yaml`, the
+same way. A link's quote shows the passage it is drawn from; that one claim
+supports or attacks another is in places the map's own reading of that passage,
+and the model's confidence assessment names the links that rest on it (keep
+that list in step with the links). It lays out
 both cases and recommends neither: where one side's document replies to the
 other's point the two claims attack each other, so the map's result is
 "undecided". Keep it that way: a new claim needs a primary document whose text

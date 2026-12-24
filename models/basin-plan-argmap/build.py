@@ -46,7 +46,7 @@ EFFECTIVE = "Non-volumetric measures are the most effective response"
 UNTARGETED = "More water recovery would be untargeted and less cost-effective"
 IMPACTS = "Water recovery has hit small irrigation communities hardest"
 PACKAGE = "The package can deliver the outcomes without more recovery to 2036"
-LOW_FLOWS = "More held water does not fix low flows after dry spells"
+LOW_FLOWS = "More held water is not the most effective answer to low flows after dry spells"
 OUTCOMES = "Outcomes, not volumes, are the measure of the Plan"
 CHANGE_LAW = "Change the law to allow non-volumetric responses"
 ENFORCEABLE = "Agreed responses would be enforceable through water resource plans"
@@ -312,10 +312,12 @@ prose("confidence_assessment", """
     quoted passage of it, by an AI; the report shows each quote. A check says that the document
     states the claim, not that the claim is true. A person has not yet reviewed the checks, the
     wording of the claims, or the labelling of each disagreement as one of fact or of value.
-    Two links rest on the map's reading of how a passage bears: that the effects of recovery on
-    communities are a reason for the Review's priority, and that the two quoted submissions
-    answer each other. South Australia's submission and the two quoted submissions predate the
-    Review. No finding has been approved by a person.""")
+    The claims are positions the parties have published. How one claim bears on another is in
+    places the map's own reading: three links rest on it. One is that the effects of recovery
+    on communities are a reason for the Review's priority. The other two set the New South
+    Wales Government's and the Lifeblood Alliance's submissions against each other; neither
+    submission mentions the other. South Australia's submission and the two quoted submissions
+    predate the Review. No finding has been approved by a person.""")
 prose("open_questions", """
     Would the recommended measures deliver the environmental outcomes without further water
     recovery, and would governments carry them out? What would the review of South Australia's
