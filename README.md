@@ -1,6 +1,6 @@
 # latris-examples
 
-The example models behind the [latris.app](https://latris.app) gallery: eleven small
+The example models behind the [latris.app](https://latris.app) gallery: small
 but carefully built models across health, environment, policy, security, business,
 engineering and development — one per strength of [latris](https://github.com/Shannon-Bengtson/latris).
 
@@ -109,6 +109,7 @@ the list it passes and says so. See CLAUDE.md, "This repo is public".
 | `screening-markov` | Health economics | Markov cohort | Is a screening programme worth its cost? |
 | `mentoring-toc` | Development | Theory of change + process tracing | Does the mentoring programme raise school completion? |
 | `cooling-ft` | Engineering | Fault tree + Monte Carlo | How likely is a loss of cooling, and what drives it? |
+| `basin-plan-argmap` | Environment / policy | Argument map | What does each side's case on the 2026 Murray–Darling Basin Plan Review's direction rest on, and where do the two sides actually disagree? |
 
 Numbers in these models are illustrative; the sources are real and cited so the
 evidence machinery (attachments, checks, contested links) shows in the reports.
@@ -120,3 +121,14 @@ the checks are recorded as made by an AI, each with a quote from the extract
 kept in `spec.yaml` (the passages read on each page). Keep it that way: a new
 link needs a source whose text you have read, an extract and a check. Its
 findings are left as drafts, because approving a finding is for a person.
+
+`basin-plan-argmap` is the one model about a real, current public decision, and
+it has no illustrative numbers: every claim and every link is a position one of
+the parties has published, cited to a public primary document and checked
+against a quote from the extract kept in `spec.yaml`, the same way. It lays out
+both cases and recommends neither: where one side's document replies to the
+other's point the two claims attack each other, so the map's result is
+"undecided". Keep it that way: a new claim needs a primary document whose text
+you have read (no news report as the only source), an extract and a check; a
+claim whose quote can't be confirmed is left out, not paraphrased; and no claim
+is accepted or rejected.
