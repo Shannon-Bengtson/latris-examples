@@ -1,0 +1,369 @@
+# The 2026 Murray–Darling Basin Plan Review: an argument map of the two cases
+# on its direction. The Review (Murray–Darling Basin Authority, 9 December
+# 2026) recommends meeting the remaining environmental risks with
+# non-volumetric measures rather than further water recovery; the South
+# Australian Government rejected that the same day.
+#
+# The map lays both cases out and recommends neither. Every claim and every
+# link cites a public primary document, and build.py checks each against a
+# quote Latris looks up in the extract kept here (the passages read, word for
+# word, joined by " ... "). The claims, the pairings and the fact/value notes
+# were drafted by an AI; a person has not yet checked them.
+model_type: argument_map
+context:
+  background: >-
+    On 9 December 2026 the Murray–Darling Basin Authority published the first
+    statutory review of the Basin Plan. For the next decade it recommends
+    responding to the environmental risks that remain with non-volumetric
+    measures (changed river rules, relaxed delivery constraints, targeted
+    works) and does not recommend further water recovery. The South Australian
+    Government rejected that direction the same day. The decision rests with
+    the Australian Government and had not been made when this map was built.
+  audience: >-
+    A reader following the decision who wants to see what each side's case
+    rests on, in the words of its own documents.
+  boundary: >-
+    In scope: the Review's direction on water recovery against other measures,
+    the Authority's stated reasons, South Australia's stated objections, and
+    two submissions quoted in the Authority's consultation report. Out of
+    scope: the Review's other recommendations (First Nations participation,
+    water quality, groundwater, water resource planning), the 450 GL program,
+    the merits of the science, and what the Minister should decide.
+  exclusions: >-
+    The Review's recommendations outside water recovery, the 450 GL program
+    and the Water Act Review: none is what the two sides' published exchange
+    is about. News reports are not used as sources.
+  intuition: >-
+    A reader may expect the two sides to disagree about the facts of the
+    river. Much of the disagreement is instead about what the Plan should be
+    measured by and whether the law should change.
+factors:
+  - label: "Meet the remaining risks with non-volumetric measures, not more water recovery"
+    description: >-
+      The Review's direction for the next decade, as the Authority states it.
+      This is the claim both cases are about. Side: the Authority.
+    sources: [mdba2026review]
+  - label: "Non-volumetric measures are the most effective response"
+    description: >-
+      The Authority's finding from its assessments of the diversion limits.
+      Side: the Authority. Kind: a claim of fact (what works).
+    sources: [mdba2026review]
+  - label: "More water recovery would be untargeted and less cost-effective"
+    description: >-
+      Side: the Authority. Kind: a claim of fact (what recovery would
+      achieve), with a judgement about value for money.
+    sources: [mdba2026review]
+  - label: "Water recovery has hit small irrigation communities hardest"
+    description: >-
+      Side: the Authority. Kind: a claim of fact about past effects; how much
+      it should weigh is a question of value.
+    sources: [mdba2026review]
+  - label: "The package can deliver the outcomes without more recovery to 2036"
+    description: >-
+      The Authority's forecast, conditional on governments carrying out its
+      recommended responses. Side: the Authority. Kind: a claim of fact (a
+      prediction). South Australia's submission says the opposite.
+    sources: [mdba2026summary]
+  - label: "More held water is not the most effective answer to low flows after dry spells"
+    description: >-
+      The Authority's reason for rule changes in the northern Basin. Side:
+      the Authority. Kind: a claim of fact.
+    sources: [mdba2026review]
+  - label: "Outcomes, not volumes, are the measure of the Plan"
+    description: >-
+      Side: the Authority. Kind: a claim of value (what the Plan should be
+      judged by).
+    sources: [mdba2026review]
+  - label: "Change the law to allow non-volumetric responses"
+    description: >-
+      The Review's headline recommendation 10. The Review says water recovery
+      would be consistent with the present law, and acknowledges purchase may
+      be part of the government's response to the shortfall. Side: the
+      Authority. Kind: a claim of value (what the law should be).
+    sources: [mdba2026summary]
+  - label: "Agreed responses would be enforceable through water resource plans"
+    description: >-
+      The Authority's proposal for holding governments to the package. The
+      Review also says past projects exposed weaknesses in a delivery model
+      that relied on governments. Side: the Authority. Kind: a proposal.
+    sources: [mdba2026summary]
+  - label: "South Australia's targets need review as the climate changes"
+    description: >-
+      The Review's recommendation 9 and its reason. Side: the Authority.
+      Kind: a claim of value resting on a forecast both sides share.
+    sources: [mdba2026summary]
+  - label: "Buybacks harm regional communities (NSW Government)"
+    description: >-
+      The New South Wales Government's submission, as quoted in the
+      Authority's consultation report. It predates the Review. Side: for the
+      direction. Kind: a claim of fact about effects, with a position.
+    sources: [mdba2026heard]
+  - label: "The law requires the shortfall to be met by water recovery"
+    description: >-
+      South Australia's reading of the Water Act for the 265 GL shortfall.
+      Side: South Australia. Kind: a claim about the law as it stands. The
+      Review does not deny it; it proposes changing the law.
+    sources: [sa2026release]
+  - label: "The approach leaves up to 265 GL short of the 2012 flow targets"
+    description: >-
+      Side: South Australia. Kind: a claim of fact. The Authority's own draft
+      determination gives the same figure, so the number is agreed; what
+      follows from it is not.
+    sources: [sa2026release]
+  - label: "Better use of existing water is no substitute for recovery"
+    description: >-
+      From South Australia's May 2026 submission on the Review's discussion
+      paper, so it predates the Review. Side: South Australia. Kind: a claim
+      of fact. The Authority's forecast says the opposite.
+    sources: [sa2026submission]
+  - label: "Reviewing South Australia's flow targets is a downgrading"
+    description: >-
+      South Australia's reading of the Review's recommendation 9. Its May
+      submission called adjusting these outcomes premature. Side: South
+      Australia. Kind: a dispute over what the review would do, and a claim
+      of value about the targets.
+    sources: [sa2026release, sa2026submission]
+  - label: "South Australia's river communities are the most exposed"
+    description: >-
+      Side: South Australia. Kind: a claim of fact. The Review also expects
+      climate change to increase pressure at the end of the system.
+    sources: [sa2026release]
+  - label: "The shortfall comes from New South Wales and Victoria not delivering"
+    description: >-
+      South Australia's account of why the shortfall exists. Side: South
+      Australia. Kind: a claim of fact about cause. The Review says the
+      delivery model's weaknesses were exposed, without naming states.
+    sources: [sa2026release]
+  - label: "Communities depend on the Plan being completed in full (Lifeblood Alliance)"
+    description: >-
+      The Lifeblood Alliance's submission, as quoted in the Authority's
+      consultation report. It predates the Review. Side: against the
+      direction. Kind: a claim of fact about what communities depend on,
+      with a position.
+    sources: [mdba2026heard]
+links:
+  # The Authority's reasons for the direction.
+  - {from: "Non-volumetric measures are the most effective response", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026review]}
+  - {from: "More water recovery would be untargeted and less cost-effective", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026review]}
+  - {from: "Water recovery has hit small irrigation communities hardest", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026review]}
+  - {from: "The package can deliver the outcomes without more recovery to 2036", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026summary]}
+  - {from: "Outcomes, not volumes, are the measure of the Plan", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026review]}
+  - {from: "Buybacks harm regional communities (NSW Government)", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026heard]}
+  - {from: "More held water is not the most effective answer to low flows after dry spells", to: "Non-volumetric measures are the most effective response", sources: [mdba2026review]}
+  - {from: "Agreed responses would be enforceable through water resource plans", to: "The package can deliver the outcomes without more recovery to 2036", sources: [mdba2026summary]}
+  # The objections to the direction.
+  - {from: "The law requires the shortfall to be met by water recovery", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [sa2026release]}
+  - {from: "The approach leaves up to 265 GL short of the 2012 flow targets", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [sa2026release]}
+  - {from: "Reviewing South Australia's flow targets is a downgrading", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [sa2026release]}
+  - {from: "Communities depend on the Plan being completed in full (Lifeblood Alliance)", to: "Meet the remaining risks with non-volumetric measures, not more water recovery", sources: [mdba2026heard]}
+  - {from: "South Australia's river communities are the most exposed", to: "Reviewing South Australia's flow targets is a downgrading", sources: [sa2026release]}
+  - {from: "The shortfall comes from New South Wales and Victoria not delivering", to: "The approach leaves up to 265 GL short of the 2012 flow targets", sources: [sa2026release]}
+  # Where the two sides' documents meet: each objection and the reply to it,
+  # attacking each other, so neither is taken to defeat the other.
+  - {from: "Better use of existing water is no substitute for recovery", to: "The package can deliver the outcomes without more recovery to 2036", sources: [sa2026submission]}
+  - {from: "The package can deliver the outcomes without more recovery to 2036", to: "Better use of existing water is no substitute for recovery", sources: [mdba2026summary]}
+  - {from: "The law requires the shortfall to be met by water recovery", to: "Change the law to allow non-volumetric responses", sources: [sa2026release]}
+  - {from: "Change the law to allow non-volumetric responses", to: "The law requires the shortfall to be met by water recovery", sources: [mdba2026summary]}
+  - {from: "The approach leaves up to 265 GL short of the 2012 flow targets", to: "Outcomes, not volumes, are the measure of the Plan", sources: [sa2026release]}
+  - {from: "Outcomes, not volumes, are the measure of the Plan", to: "The approach leaves up to 265 GL short of the 2012 flow targets", sources: [mdba2026review]}
+  - {from: "Reviewing South Australia's flow targets is a downgrading", to: "South Australia's targets need review as the climate changes", sources: [sa2026release]}
+  - {from: "South Australia's targets need review as the climate changes", to: "Reviewing South Australia's flow targets is a downgrading", sources: [mdba2026review]}
+  - {from: "Communities depend on the Plan being completed in full (Lifeblood Alliance)", to: "Buybacks harm regional communities (NSW Government)", sources: [mdba2026heard]}
+  - {from: "Buybacks harm regional communities (NSW Government)", to: "Communities depend on the Plan being completed in full (Lifeblood Alliance)", sources: [mdba2026heard]}
+argument_map:
+  elements:
+    - {node: "Meet the remaining risks with non-volumetric measures, not more water recovery", type: conclusion}
+    - {node: "Non-volumetric measures are the most effective response", type: claim}
+    - {node: "More water recovery would be untargeted and less cost-effective", type: claim}
+    - {node: "Water recovery has hit small irrigation communities hardest", type: claim}
+    - {node: "The package can deliver the outcomes without more recovery to 2036", type: claim}
+    - {node: "More held water is not the most effective answer to low flows after dry spells", type: claim}
+    - {node: "Outcomes, not volumes, are the measure of the Plan", type: claim}
+    - {node: "Change the law to allow non-volumetric responses", type: claim}
+    - {node: "Agreed responses would be enforceable through water resource plans", type: claim}
+    - {node: "South Australia's targets need review as the climate changes", type: claim}
+    - {node: "Buybacks harm regional communities (NSW Government)", type: claim}
+    - {node: "The law requires the shortfall to be met by water recovery", type: claim}
+    - {node: "The approach leaves up to 265 GL short of the 2012 flow targets", type: claim}
+    - {node: "Better use of existing water is no substitute for recovery", type: claim}
+    - {node: "Reviewing South Australia's flow targets is a downgrading", type: claim}
+    - {node: "South Australia's river communities are the most exposed", type: claim}
+    - {node: "The shortfall comes from New South Wales and Victoria not delivering", type: claim}
+    - {node: "Communities depend on the Plan being completed in full (Lifeblood Alliance)", type: claim}
+  links:
+    - link: "Non-volumetric measures are the most effective response -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: supports
+      warrant: "If other measures address the risks best, they are what the next decade should use."
+    - link: "More water recovery would be untargeted and less cost-effective -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: supports
+      warrant: "The Authority gives this as its reason for not recommending more recovery now."
+    - link: "Water recovery has hit small irrigation communities hardest -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: supports
+      warrant: "The Review weighs the effects of recovery on communities when it sets the next decade's priority."
+    - link: "The package can deliver the outcomes without more recovery to 2036 -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: supports
+      warrant: "If the outcomes can be supported without more recovery, more recovery is not needed for them."
+    - link: "Outcomes, not volumes, are the measure of the Plan -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: supports
+      warrant: "Judged by outcomes, a response need not be a volume of water."
+    - link: "Buybacks harm regional communities (NSW Government) -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: supports
+      warrant: "New South Wales gives the harm, and the scope to use existing water better, as its reasons against buybacks."
+    - link: "More held water is not the most effective answer to low flows after dry spells -> Non-volumetric measures are the most effective response"
+      relation: supports
+      warrant: "One of the risks the assessments found, and the Authority's reason rules address it better than held water."
+    - link: "Agreed responses would be enforceable through water resource plans -> The package can deliver the outcomes without more recovery to 2036"
+      relation: supports
+      warrant: "The forecast depends on governments carrying the responses out; this is how the Authority proposes to hold them to it."
+    - link: "The law requires the shortfall to be met by water recovery -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: attacks
+      warrant: "South Australia says the direction puts a change to the law in place of what the law requires."
+    - link: "The approach leaves up to 265 GL short of the 2012 flow targets -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: attacks
+      warrant: "South Australia says leaving the shortfall undermines the progress made under the Plan."
+    - link: "Reviewing South Australia's flow targets is a downgrading -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: attacks
+      warrant: "South Australia calls the direction a rollback that it cannot accept."
+    - link: "Communities depend on the Plan being completed in full (Lifeblood Alliance) -> Meet the remaining risks with non-volumetric measures, not more water recovery"
+      relation: attacks
+      warrant: "The consultation report gives this as support for water recovery to continue and the original targets to be met."
+    - link: "South Australia's river communities are the most exposed -> Reviewing South Australia's flow targets is a downgrading"
+      relation: supports
+      warrant: "South Australia gives its communities' exposure as the reason the targets matter."
+    - link: "The shortfall comes from New South Wales and Victoria not delivering -> The approach leaves up to 265 GL short of the 2012 flow targets"
+      relation: supports
+      warrant: "South Australia's account of where the shortfall comes from."
+    - link: "Better use of existing water is no substitute for recovery -> The package can deliver the outcomes without more recovery to 2036"
+      relation: attacks
+      warrant: "A disagreement of fact: whether measures other than recovery can do what recovery would."
+    - link: "The package can deliver the outcomes without more recovery to 2036 -> Better use of existing water is no substitute for recovery"
+      relation: attacks
+      warrant: "A disagreement of fact: the Authority's forecast is that they can, to 2036."
+    - link: "The law requires the shortfall to be met by water recovery -> Change the law to allow non-volumetric responses"
+      relation: attacks
+      warrant: "A disagreement of value: South Australia calls the proposed changes to the law work-arounds."
+    - link: "Change the law to allow non-volumetric responses -> The law requires the shortfall to be met by water recovery"
+      relation: attacks
+      warrant: "A disagreement of value: the Authority accepts recovery fits the present law and proposes a different response."
+    - link: "The approach leaves up to 265 GL short of the 2012 flow targets -> Outcomes, not volumes, are the measure of the Plan"
+      relation: attacks
+      warrant: "A disagreement of value: South Australia measures the Plan against the flow targets agreed in 2012."
+    - link: "Outcomes, not volumes, are the measure of the Plan -> The approach leaves up to 265 GL short of the 2012 flow targets"
+      relation: attacks
+      warrant: "A disagreement of value: the Authority says a focus on volumes has overshadowed outcomes. The figure itself is agreed."
+    - link: "Reviewing South Australia's flow targets is a downgrading -> South Australia's targets need review as the climate changes"
+      relation: attacks
+      warrant: "A disagreement over what the review would do: South Australia says it would lower the targets."
+    - link: "South Australia's targets need review as the climate changes -> Reviewing South Australia's flow targets is a downgrading"
+      relation: attacks
+      warrant: "A disagreement over what the review would do: the Authority presents it as setting objectives for a changing climate."
+    - link: "Communities depend on the Plan being completed in full (Lifeblood Alliance) -> Buybacks harm regional communities (NSW Government)"
+      relation: attacks
+      warrant: "Two submissions that say opposite things about what Basin communities need."
+    - link: "Buybacks harm regional communities (NSW Government) -> Communities depend on the Plan being completed in full (Lifeblood Alliance)"
+      relation: attacks
+      warrant: "Two submissions that say opposite things about what Basin communities need."
+sources:
+  - key: mdba2026review
+    title: "Basin Plan Review Report"
+    authors: ["Murray–Darling Basin Authority (Australian Government)"]
+    year: 2026
+    url: https://www.mdba.gov.au/sites/default/files/publications/2026-basin-plan-review-report.pdf
+    notes: "The 2026 Basin Plan Review, published 9 December 2026. Passages from pages v, 72, 80, 108, 112, 113 and 129."
+    extract_kind: full_text_excerpt
+    extract: "Although necessary, the focus on water recovery and volumes has at times overshadowed the environmental outcomes that water for the environment seeks to achieve. ... Water recovery has especially impacted smaller irrigation dependent communities. ... Additional water recovery may be necessary in the future, but at this stage of implementation the Authority considers that the immediate priority should be the other elements of the Plan. ... These challenges exposed weaknesses in a delivery model that relied on numerous interdependent projects being delivered by Basin governments over an extended period. ... proposing a Basin-wide supply contribution of 340 GL/y, meaning a shortfall of 265 GL/y from the 2017 determination. ... The assessments show that further water recovery and additional held environmental water is not the most effective way to address these risks to low flows and resumption of flows. ... Climate change is expected to further reduce the frequency of high unregulated flows, which will increase pressure on end-of-system outcomes. ... These amendments will be particularly important for setting future objectives and outcomes for the South Australian Murray unit. ... The SDL assessments have found that non-volumetric responses are the most effective actions to address the environmental risks and challenges identified. The Authority considers that water recovery would be a non-targeted and less cost-effective approach to addressing the specific risks identified in the SDL assessments, and in some cases would not materially address the identified risks. The Authority is not recommending SDL change or any additional water recovery as the response to the SDL assessments at this time. ... The Authority acknowledges that water recovery through purchase may be an element of the government’s SDLAM shortfall response. ... This emphasises the need to concentrate on environmental outcomes rather than water volumes."
+  - key: mdba2026summary
+    title: "Basin Plan Review Report: Executive Summary"
+    authors: ["Murray–Darling Basin Authority (Australian Government)"]
+    year: 2026
+    url: https://www.mdba.gov.au/sites/default/files/publications/2026-basin-plan-review-report-summary.pdf
+    notes: "The Review's executive summary, published with it on 9 December 2026. Passages from pages 12, 13, 16 and 23; the same text is in the full report."
+    extract_kind: full_text_excerpt
+    extract: "If these recommended responses are implemented by Basin governments, the Authority considers that they will support the environmental outcomes needed to meet the ESLT, without requiring further water recovery over the period to 2036. ... The Authority proposes that the agreed responses form part of the WRPs, providing an enforceable mechanism for their delivery and SDL compliance. ... While water recovery would be consistent with the Water Act and Basin Plan in responding to the SDLAM shortfall, the Authority’s recommendations should be considered as part of a pragmatic and implementable response to both the SDLAM shortfall and the SDL assessment. ... Amend the Water Act and Basin Plan to explicitly allow for non-volumetric responses in undertaking sustainable diversion limit assessments and in the environmentally sustainable level of take policy settings. ... The Authority, working with the South Australian Government, should review the South Australian Murray objectives and outcomes ahead of the next Review of the Basin Plan in 2036."
+  - key: sa2026release
+    title: "SA rejects any rollback of Murray-Darling Basin Plan"
+    authors: ["Government of South Australia"]
+    year: 2026
+    url: https://pir.sa.gov.au/news/regions/sa-rejects-any-rollback-of-murray-darling-basin-plan
+    notes: "Media release, 9 December 2026, as published by the Department of Primary Industries and Regions. The first five paragraphs."
+    extract_kind: full_text_excerpt
+    extract: "The Malinauskas Labor Government categorically rejects the Murray-Darling Basin Authority’s potential rollback of the Basin Plan which would abandon flow targets vital for South Australian irrigators and the environment. The Murray-Darling Basin Authority has today handed down its recommendations from its review into the Basin Plan, promoting an approach that threatens to undermine the progress made to date by leaving a shortfall of up to 265 GL against the original flow targets agreed in 2012. A 265 GL shortfall would be around half the volume of Sydney Harbour and the direct result of failures by the New South Wales and Victorian Governments to deliver on major water projects in their states, many of which they proposed more than a decade ago. Rather than recommend that this shortfall be addressed by water recovery as required by law, the Authority is instead pushing for legislative work-arounds along with a ‘review’ ‒ in reality, a ‘downgrading’ ‒ of South Australia’s River Murray flow targets over the next decade. The Authority’s potential rollback is completely unacceptable and betrays South Australia’s River Murray communities, who remain most vulnerable to a return of drought conditions and a changing climate."
+  - key: sa2026submission
+    title: "South Australian Government Submission to the Murray-Darling Basin Authority's 2026 Basin Plan Review"
+    authors: ["Government of South Australia"]
+    year: 2026
+    url: https://cdn.environment.sa.gov.au/environment/docs/Basin-Plan-Review_SA-Gov-Submission-May-2026.pdf
+    notes: "May 2026: a submission on the Review's discussion paper, so it predates the Review's recommendations. Passages from the executive summary, pages 2 and 3."
+    extract_kind: full_text_excerpt
+    extract: "In this context, the South Australian Government believes it is premature to consider ‘whether Basin Plan outcomes for the Coorong, Lower Lakes and Murray Mouth (CLLMM) need to be adjusted over the next 10 years’ ... For South Australia, full Basin Plan water recovery against all Basin Plan targets remains non-negotiable. ... More should also be done to support Environmental Water Holders to optimise the coordination and use of existing environmental water, including across multiple years to address environmental risks in extreme dry years, especially for the Coorong and Lower Lakes. This should be supported by more robust environmental planning frameworks under the Basin Plan and increased protection for held and planned environmental water across the Basin, as well as a continued focus on integrated catchment management and on the health of native fish. However, none of these actions are a substitute for water recovery."
+  - key: mdba2026heard
+    title: "2026 Murray–Darling Basin Plan Review: What we heard report"
+    authors: ["Murray–Darling Basin Authority (Australian Government)"]
+    year: 2026
+    url: https://files.mdba.gov.au/asset/resources/e20f67a1-fc23-453f-ad3a-136a4029e933/2026-bpr-what-we-heard-report.pdf
+    notes: "The Authority's report on public consultation, June 2026 (revised September 2026). It quotes submissions; passages from pages 73 and 77."
+    extract_kind: full_text_excerpt
+    extract: "Water recovery was one of the most contested themes. Submissions showed strongly diverging views about future water recovery. ... The NSW Government does not support water buybacks to meet Basin Plan water recovery targets because of their economic and social impacts on regional NSW communities, and there is significant potential to make better use of the existing portfolio of environmental water.’ ... We also heard some support for water recovery to continue, and for original Basin Plan targets to be met. ‘ We urge the Minister to make every possible effort to encourage greater cooperation by state governments to deliver the intent of the Basin Plan, to reverse the over-allocation of water resources and to halt the decline of Basin ecosystems. The viability of Basin communities depends on completing implementation of the Basin Plan as intended, in full if not on time, but as expeditiously as possible.’ ... Many said the next phase should focus less on recovering more water and more on getting better outcomes from the water already recovered through infrastructure investment, constraints relaxation, complementary measures and better use of the existing environmental water portfolio."
+assumptions:
+  - "Each side's claims are taken from its own published documents and stated as that side states them; the map does not test them against the science."
+  - "Where one side's document replies to the other's point, the objection and the reply are set against each other, so neither is taken to defeat the other. The map's 'undecided' result follows from that choice and is not a finding about the merits."
+  - "South Australia's May 2026 submission and the two quoted submissions predate the Review; they are used for positions those bodies had published, not as replies to the Review's final text."
+  - "The Minister's media release of 9 December 2026 could not be retrieved when the map was built, so no claim rests on it."
+questions:
+  - "What does each side's case on the Review's direction rest on?"
+  - "Which disagreements are about facts that evidence could settle, and which are about what the Plan should be measured by?"
+  - "Would the recommended measures deliver the environmental outcomes without further water recovery?"
+decisions:
+  - statement: The conclusion is the Review's direction, stated as the Authority states it.
+    rationale: Both published cases are about that direction, so the Authority's reasons support it and South Australia's objections attack it. Placing it as the conclusion says what is being argued over, not that it is right.
+  - statement: An objection and the other side's reply to it attack each other.
+    rationale: Neither document concedes the other's point, and the map has no ground to rule between them. Mutual attack leaves both undecided, which is the state of the dispute.
+  - statement: No claim is accepted or rejected by a person.
+    rationale: The map lays out the two cases; ruling on a premise would be taking a side.
+findings:
+  - statement: >-
+      The two sides agree on more facts than the exchange suggests: the
+      shortfall is 265 GL, recovering water would fit the present law, and
+      climate change will add pressure at the end of the system.
+    category: structure
+    detail: >-
+      The Authority's draft determination gives the 265 GL figure South
+      Australia uses; the Review says water recovery would be consistent with
+      the Water Act and Basin Plan; and both documents expect a changing climate
+      to add pressure on the lower Murray.
+    targets: ["The approach leaves up to 265 GL short of the 2012 flow targets", "The law requires the shortfall to be met by water recovery", "South Australia's river communities are the most exposed"]
+  - statement: >-
+      One disagreement is about a fact that evidence could settle: whether
+      measures other than water recovery can deliver the environmental
+      outcomes. The Authority forecasts that its package can, to 2036; South
+      Australia's submission says such measures are no substitute for
+      recovery.
+    category: inference
+    detail: >-
+      The Authority's forecast is conditional on governments carrying out the
+      package. South Australia attributes the present shortfall to two
+      governments not delivering earlier projects, and the Review says the
+      earlier delivery model's weaknesses were exposed.
+    targets: ["The package can deliver the outcomes without more recovery to 2036", "Better use of existing water is no substitute for recovery"]
+  - statement: >-
+      Two disagreements are about values, not facts: whether the Plan is
+      measured by environmental outcomes or by the flow targets agreed in
+      2012, and whether the law should be changed to allow responses other
+      than water recovery.
+    category: inference
+    detail: >-
+      On both, the two sides start from the same facts and weigh them
+      differently, so more evidence about the river would not by itself
+      settle them.
+    targets: ["Outcomes, not volumes, are the measure of the Plan", "Change the law to allow non-volumetric responses"]
+  - statement: >-
+      The two sides read one recommendation differently: the Authority
+      presents the review of South Australia's Murray objectives as setting
+      them for a changing climate, and South Australia reads it as lowering
+      its flow targets.
+    category: inference
+    detail: >-
+      The recommendation says the objectives and outcomes should be reviewed
+      before 2036; it does not say in which direction. What the review would
+      do is not yet known.
+    targets: ["South Australia's targets need review as the climate changes", "Reviewing South Australia's flow targets is a downgrading"]

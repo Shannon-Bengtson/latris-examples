@@ -35,8 +35,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      # After a release, PyPI's index can show the new version to one machine
+      # minutes before another ("No matching distribution found"), so a failed
+      # install is tried again for up to ten minutes before the build stops.
       - name: Install latris
-        run: pip install -r requirements.txt
+        run: |
+          for try in $(seq 1 20); do
+            pip install -r requirements.txt && exit 0
+            [ "$try" -lt 20 ] || break
+            echo "Install failed (try ${try} of 20); trying again in 30 seconds."
+            sleep 30
+          done
+          echo "::error::pip couldn't install requirements.txt within ten minutes."
+          exit 1
 
       # A pull request from a fork has no secrets: the models are still built and
       # checked, and build_all.py renders nothing (it says so).
