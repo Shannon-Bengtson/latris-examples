@@ -3,6 +3,12 @@ name: Build and publish gallery and library
 # A push to main (or a run by hand on main) builds and publishes to latris.app.
 # A pull request builds the same way and publishes nothing; it writes no stories.
 # The build itself is gallery.yml.
+#
+# A pull request latris-release.yml opens, with that workflow's own token,
+# starts no run of this one: GitHub makes a pull_request run for it and never
+# starts it (no jobs; it would end as failed when the pull request closes), and
+# latris-release.yml cancels and deletes that run, having built the branch
+# itself (latris-site#71).
 
 on:
   push:
