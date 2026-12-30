@@ -38,7 +38,6 @@ nothing.
 ```bash
 pip install -r requirements.txt
 pip install -e ../latris-app          # for the rendered artifacts (private repo)
-pip install "latris[data]==$(sed -n -E 's/^latris\[quant\]==(.*)$/\1/p' requirements.txt)"  # air-quality-dag runs a recipe (#46)
 python tools/build_all.py             # every live model
 python tools/build_all.py --models sepsis-bn --keep-work
 python tools/build_library.py              # the library, into dist-library/
@@ -134,10 +133,8 @@ output; and the templates' own tests are run. In the built project,
 `latris data trace <factor>` follows each factor back through the steps to the
 dataset; the report page, rendered by the app commit `latris-app-ref.txt` pins,
 shows the steps' tests but not yet the bindings or that trace. Running a recipe
-needs latris's `data` extra (pandas and pyarrow), which `requirements.txt`
-doesn't ask for, and nothing else the build installs brings pyarrow: until
-[#46](https://github.com/Shannon-Bengtson/latris-examples/issues/46) is settled,
-install the extra yourself to build this model.
+needs latris's `data` extra (pyarrow), so the pin line in `requirements.txt`
+asks for it beside `quant`.
 
 `basin-plan-argmap` is the one model about a real, current public decision, and
 it has no illustrative numbers: every claim is a position one of the parties
