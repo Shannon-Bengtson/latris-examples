@@ -38,6 +38,7 @@ nothing.
 ```bash
 pip install -r requirements.txt
 pip install -e ../latris-app          # for the rendered artifacts (private repo)
+pip install 'latris[data]==<the version requirements.txt pins>'  # without the app: air-quality-dag runs a recipe
 python tools/build_all.py             # every live model
 python tools/build_all.py --models sepsis-bn --keep-work
 python tools/build_library.py              # the library, into dist-library/
@@ -101,7 +102,7 @@ the list it passes and says so. See CLAUDE.md, "This repo is public".
 | `sepsis-bn` | Health | Bayesian network | How likely is a deteriorating ward patient to develop sepsis? |
 | `river-cld` | Environment | Causal loop diagram | What's driving this river's poor condition, and where would restoration money do the most good? |
 | `fisheries-sd` | Environment | System dynamics | Can the fishery stay sustainable under current quotas? |
-| `air-quality-dag` | Environment / health | DAG + effect estimation | How much do traffic restrictions improve respiratory health? |
+| `air-quality-dag` | Environment / health | DAG + effect estimation, from data prepared by a recipe | How much do traffic restrictions improve respiratory health? |
 | `policy-fcm` | Policy | Fuzzy cognitive map | What does an EV subsidy do to the regional transport system? |
 | `hospital-mcda` | Public sector | MCDA | Which site should the new hospital go on? |
 | `intrusion-ach` | Security | Analysis of competing hypotheses | What explains the unusual activity on the network? |
@@ -121,6 +122,18 @@ the checks are recorded as made by an AI, each with a quote from the extract
 kept in `spec.yaml` (the passages read on each page). Keep it that way: a new
 link needs a source whose text you have read, an extract and a check. Its
 findings are left as drafts, because approving a finding is for a person.
+
+`air-quality-dag` is the model whose numbers come from data prepared in
+Latris. Its `build.py` writes the area-level extract (synthetic, from a fixed
+seed, so no data is kept in git: the build makes the bytes each time) and
+registers it as a dataset; a recipe of three steps, each a template Latris
+ships, turns it into the table the estimates read (the extract's column codes
+named as the factors they measure, the zone's "inside"/"outside" made 1 and 0,
+that column made a number); each factor is bound to its column of the recipe's
+output; and the templates' own tests are run. So the report can trace each
+factor back through the steps to the dataset (`latris data trace <factor>` in
+the built project). Running a recipe needs latris's `data` extra (pandas and
+pyarrow); in CI the app package installs it.
 
 `basin-plan-argmap` is the one model about a real, current public decision, and
 it has no illustrative numbers: every claim is a position one of the parties
