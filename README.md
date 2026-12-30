@@ -133,7 +133,9 @@ that column made a number); each factor is bound to its column of the recipe's
 output; and the templates' own tests are run. So the report can trace each
 factor back through the steps to the dataset (`latris data trace <factor>` in
 the built project). Running a recipe needs latris's `data` extra (pandas and
-pyarrow); in CI the app package installs it.
+pyarrow), which `requirements.txt` doesn't ask for: CI's build has those
+libraries through the packages it installs for rendering, and a build without
+them stops at this model ([#46](https://github.com/Shannon-Bengtson/latris-examples/issues/46)).
 
 `basin-plan-argmap` is the one model about a real, current public decision, and
 it has no illustrative numbers: every claim is a position one of the parties
