@@ -69,7 +69,10 @@ The build is `.github/workflows/gallery.yml`, a reusable workflow; only a call w
 - **A latris release**: `.github/workflows/latris-release.yml` opens a pull request
   that bumps `requirements.txt` (branch `latris-<version>`), builds that branch
   without publishing, and sets the result on the pull request as the `gallery / build`
-  status (a pull request a workflow opens starts no other workflow). Merging it
+  status (a pull request a workflow opens starts no other workflow: GitHub makes a
+  `pull_request` run of `build-gallery.yml` for it and never starts it, and the
+  release workflow deletes that run, so the pull request shows only the runs that
+  ran). Merging it
   rebuilds and publishes. How it's started, run by hand and set up:
   [latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
 
