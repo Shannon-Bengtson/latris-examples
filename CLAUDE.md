@@ -78,6 +78,17 @@ workflow made, and the founder's go-ahead was merging the change into latris.
 It waits for a person when the build fails, when someone added a commit to
 the branch, or when it is labelled `hold`.
 
+## Building the gallery locally, as an agent
+
+Latris refuses a command that records a person's judgement when it sees an AI
+agent running it (the `CLAUDECODE` and `AI_AGENT` variables), and some of the
+models' builds record such judgements. An agent never unsets those variables to
+get past that, not even for a throwaway local build (the founder's decision,
+2026-12-31, #52). A builder that needs a model's figures takes them from the pull
+request's own build in CI (the `gallery` artifact of its `gallery / build` job),
+and until there is one, its hand-over says the figures are to be checked on the
+batch's pull request.
+
 ## This repo is public
 
 Everything here is public: on GitHub, and the gallery on latris.app. Never add business or sensitive information: go-to-market or growth
