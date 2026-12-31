@@ -62,9 +62,10 @@ jobs:
 
       - name: Bump requirements.txt
         run: |
-          sed -i -E "s/^latris\[quant\]==.*/latris[quant]==${VERSION}/" requirements.txt
-          grep -q "^latris\[quant\]==${VERSION}\$" requirements.txt \
-            || { echo "::error::No latris[quant]== line in requirements.txt to bump."; exit 1; }
+          # The pin line keeps its extras, whatever they are: only the version moves.
+          sed -i -E "s/^(latris\[[^]]*\])==.*/\1==${VERSION}/" requirements.txt
+          grep -q -E "^latris\[[^]]*\]==${VERSION}\$" requirements.txt \
+            || { echo "::error::No "latris[extras]==" line in requirements.txt to bump."; exit 1; }
 
       - name: Open the pull request
         id: pr
