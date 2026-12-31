@@ -64,7 +64,7 @@ jobs:
       - name: Keep the latris version from requirements.txt
         run: |
           pip install -r requirements.txt
-          want=$(sed -n -E 's/^latris\[quant\]==(.*)$/\1/p' requirements.txt)
+          want=$(sed -n -E 's/^latris\[[^]]*\]==(.*)$/\1/p' requirements.txt)
           have=$(python -c "import latris; print(latris.__version__)")
           [ "$want" = "$have" ] || { echo "::error::latris ${have} is installed, requirements.txt pins ${want}."; exit 1; }
 
@@ -74,7 +74,7 @@ jobs:
       - name: Compare the app's latris pin
         if: env.GALLERY_PAT != ''
         run: |
-          want=$(sed -n -E 's/^latris\[quant\]==(.*)$/\1/p' requirements.txt)
+          want=$(sed -n -E 's/^latris\[[^]]*\]==(.*)$/\1/p' requirements.txt)
           app=$(curl -sf -H "Authorization: Bearer ${GALLERY_PAT}" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/Shannon-Bengtson/latris-app/contents/backend-version.txt?ref=$(cat latris-app-ref.txt)" | tr -d '[:space:]') \
             || { echo "::warning::Couldn't read the app's backend-version.txt at $(cat latris-app-ref.txt)."; exit 0; }

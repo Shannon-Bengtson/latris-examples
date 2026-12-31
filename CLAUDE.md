@@ -69,7 +69,9 @@ request runs the same build (`gallery.yml`) without stories or publishing, so a
 change is checked before it merges. Work on a branch and open a pull request;
 don't push or merge to `main` until the founder says to. After a latris release,
 bumping `requirements.txt` is a pull request too; `latris-release.yml` opens it,
-builds it (the `gallery / build` status on the pull request), and merges it
+builds it (the `gallery / build` status on the pull request; it deletes the
+`pull_request` run of `build-gallery.yml` that GitHub makes for the pull
+request and never starts, which would end as failed), and merges it
 once that build passes, then starts the build on `main` that publishes the
 gallery. That one merge needs nobody: the pull request is only the pin the
 workflow made, and the founder's go-ahead was merging the change into latris.

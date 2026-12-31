@@ -17,7 +17,11 @@ name: Latris release
 # other workflow, so the pull_request build in build-gallery.yml doesn't run on
 # it: the `build` job below builds the branch here (gallery.yml, no publishing,
 # no stories) and `report` sets the result as the `gallery / build` status on
-# the pull request's commit.
+# the pull request's commit. GitHub still makes a pull_request run of
+# build-gallery.yml for the pull request, which it never starts and which ends
+# as failed when the pull request closes; `report` cancels and deletes that one
+# run while it is still unstarted (latris-site#71), so only the runs that ran
+# are left.
 
 on:
   repository_dispatch:
@@ -62,9 +66,10 @@ jobs:
 
       - name: Bump requirements.txt
         run: |
-          sed -i -E "s/^latris\[quant\]==.*/latris[quant]==${VERSION}/" requirements.txt
-          grep -q "^latris\[quant\]==${VERSION}\$" requirements.txt \
-            || { echo "::error::No latris[quant]== line in requirements.txt to bump."; exit 1; }
+          # The pin line keeps its extras, whatever they are: only the version moves.
+          sed -i -E "s/^(latris\[[^]]*\])==.*/\1==${VERSION}/" requirements.txt
+          grep -q -E "^latris\[[^]]*\]==${VERSION}\$" requirements.txt \
+            || { echo "::error::No "latris[extras]==" line in requirements.txt to bump."; exit 1; }
 
       - name: Open the pull request
         id: pr
@@ -118,7 +123,7 @@ jobs:
     if: always() && needs.pin.outputs.sha != ''
     runs-on: ubuntu-latest
     permissions:
-      actions: write        # start build-gallery.yml after the merge
+      actions: write        # remove the unstarted run; start build-gallery.yml after the merge
       contents: write       # merge the pull request
       pull-requests: write
       statuses: write
@@ -129,6 +134,53 @@ jobs:
       RESULT: ${{ needs.build.result }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
+      # GitHub makes a pull_request run of build-gallery.yml for the pull request just
+      # opened, but never starts it, since the event came from this workflow's
+      # own token: it lists no jobs, waits until the pull request closes, and
+      # then ends as failed (latris-site#71). Cancel it and delete it, so the
+      # pull request shows only the runs that ran. Only that run: the event is
+      # pull_request, the actor this workflow's bot, the commit the one just
+      # pushed, and it is still unstarted (queued or waiting, with no jobs),
+      # checked again before the delete; one that started is left and reported.
+      # A commit a person pushes later starts a real run, left alone.
+      - name: Remove the run GitHub never starts for this pull request
+        continue-on-error: true
+        run: |
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          ids=""
+          for _ in $(seq 1 12); do
+            ids="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build-gallery.yml/runs?event=pull_request&head_sha=${SHA}" \
+              --jq '.workflow_runs[] | select(.actor.login == "github-actions[bot]") | .id')"
+            [ -n "$ids" ] && break
+            sleep 5
+          done
+          [ -n "$ids" ] || { say "No unstarted pull_request run of build-gallery.yml appeared; nothing to remove."; exit 0; }
+          # A run with a job has started (approved, say): it is a real run, left alone.
+          jobs() { gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$1/jobs" --jq .total_count; }
+          for id in $ids; do
+            status="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" --jq .status)"
+            case "$status" in
+              queued|waiting|requested|pending|action_required) ;;
+              *) say "Left run ${id} of build-gallery.yml alone: its status is ${status:-unknown}, so it has started or ended by itself."; continue ;;
+            esac
+            if [ "$(jobs "$id")" != 0 ]; then
+              say "Left run ${id} of build-gallery.yml alone: it has jobs, so it has started."; continue
+            fi
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/cancel" > /dev/null 2>&1 || true
+            for _ in $(seq 1 12); do
+              [ "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" --jq .status)" = completed ] && break
+              sleep 5
+            done
+            if [ "$(jobs "$id")" != 0 ]; then
+              say "::warning::Left run ${id} of build-gallery.yml: it started before it could be cancelled, so it is a run that ran."; continue
+            fi
+            if gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" > /dev/null; then
+              say "Removed run ${id} of build-gallery.yml: GitHub made it for the pull request and never started it."
+            else
+              say "::warning::Couldn't delete run ${id} of build-gallery.yml, which GitHub made for the pull request and never started; it may show as failed when the pull request closes."
+            fi
+          done
+
       - name: Set the build's status on the pull request
         run: |
           if [ "$RESULT" = "success" ]; then state=success; text="The gallery builds against this latris."

@@ -69,7 +69,10 @@ The build is `.github/workflows/gallery.yml`, a reusable workflow; only a call w
 - **A latris release**: `.github/workflows/latris-release.yml` opens a pull request
   that bumps `requirements.txt` (branch `latris-<version>`), builds that branch
   without publishing, and sets the result on the pull request as the `gallery / build`
-  status (a pull request a workflow opens starts no other workflow). Merging it
+  status (a pull request a workflow opens starts no other workflow: GitHub makes a
+  `pull_request` run of `build-gallery.yml` for it and never starts it, and the
+  release workflow deletes that run, so the pull request shows only the runs that
+  ran). Merging it
   rebuilds and publishes. How it's started, run by hand and set up:
   [latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
 
@@ -101,7 +104,7 @@ the list it passes and says so. See CLAUDE.md, "This repo is public".
 | `sepsis-bn` | Health | Bayesian network | How likely is a deteriorating ward patient to develop sepsis? |
 | `river-cld` | Environment | Causal loop diagram | What's driving this river's poor condition, and where would restoration money do the most good? |
 | `fisheries-sd` | Environment | System dynamics | Can the fishery stay sustainable under current quotas? |
-| `air-quality-dag` | Environment / health | DAG + effect estimation | How much do traffic restrictions improve respiratory health? |
+| `air-quality-dag` | Environment / health | DAG + effect estimation, from data prepared by a recipe | How much do traffic restrictions improve respiratory health? |
 | `policy-fcm` | Policy | Fuzzy cognitive map | What does an EV subsidy do to the regional transport system? |
 | `hospital-mcda` | Public sector | MCDA | Which site should the new hospital go on? |
 | `intrusion-ach` | Security | Analysis of competing hypotheses | What explains the unusual activity on the network? |
@@ -121,6 +124,20 @@ the checks are recorded as made by an AI, each with a quote from the extract
 kept in `spec.yaml` (the passages read on each page). Keep it that way: a new
 link needs a source whose text you have read, an extract and a check. Its
 findings are left as drafts, because approving a finding is for a person.
+
+`air-quality-dag` is the model whose numbers come from data prepared in
+Latris. Its `build.py` writes the area-level extract (synthetic, from a fixed
+seed, so no data is kept in git: the build makes the bytes each time) and
+registers it as a dataset; a recipe of three steps, each a template Latris
+ships, turns it into the table the estimates read (the extract's column codes
+named as the factors they measure, the zone's "inside"/"outside" made 1 and 0,
+that column made a number); each factor is bound to its column of the recipe's
+output; and the templates' own tests are run. In the built project,
+`latris data trace <factor>` follows each factor back through the steps to the
+dataset; the report page, rendered by the app commit `latris-app-ref.txt` pins,
+shows the steps' tests but not yet the bindings or that trace. Running a recipe
+needs latris's `data` extra (pyarrow), so the pin line in `requirements.txt`
+asks for it beside `quant`.
 
 `basin-plan-argmap` is the one model about a real, current public decision, and
 it has no illustrative numbers: every claim is a position one of the parties
