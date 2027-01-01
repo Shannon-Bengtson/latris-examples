@@ -3,5 +3,5 @@
 # [quant] brings the numeric engines (pgmpy, numpy, scipy) the analyses need, and
 # [data] what running a recipe needs (pyarrow): air-quality-dag prepares its data
 # with one. The workflows read the version from this line, whatever its extras.
-latris[quant,data]==0.39.0
+latris[quant,data]==0.40.0
 pyyaml>=6
